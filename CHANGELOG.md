@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0
+- Theme concepts are shown on **three core screens** (home, main task, stats) instead of one.
+- Before round 1, ask mood, a reference app style and a colour preference; "same layout, new colours" counts as a failed round.
+- Rules for "more samples" (up to 3 new styles per round, keep earlier ones) and for mixing concepts (borrowed component keeps its exact shape; restate what comes from where); inspect any Figma node the user links before acting.
+- Dropping a theme mode (e.g. dark) removes it everywhere, including the in-app toggle.
+- Documented the `html_to_figma` fast path (HTML + Python token builder + contrast check) and its conversion pitfalls.
+
 ## 1.12.0
 - Phase 8 starts by asking which **state management** (Riverpod, Bloc/Cubit, Provider, GetX, or other) and which **project structure** (feature-first clean, feature-first simple, layer-first, MVVM) to use — with trade-offs and a recommendation, never picked silently. Existing projects are asked "Keep this?".
 - The final `README.md` documents both choices with the real `lib/` folder tree.
