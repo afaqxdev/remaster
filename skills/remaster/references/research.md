@@ -105,4 +105,21 @@ Budget: <0 (free only) | ~<amount>/month>   (user's choice, Step 0)
 ## Sources & tools
 ```
 
+## Research boards in Figma (page **00 Research**, kept in sync with the markdown)
+Write the research into the Figma file as clear, readable text boards — one frame per topic, left to right, each titled and dated, every claim labeled `[verified]`/`[inferred]`/`[assumption]` with its source:
+
+| Board | Contents |
+|---|---|
+| Overview | app, platform, budget, audience, value proposition, store facts |
+| Reviews | top praise and complaint themes with frequency + severity, short paraphrased quotes |
+| Competitors | 2–4 competitors as text cards: features, monetization, complaints, praises; market table stakes and gaps |
+| Pain points & opportunities | pain points linked to redesign opportunities and missing features |
+| Features & screens | feature inventory and screen inventory tables, navigation map, critical journeys |
+| Services & cost | need → chosen provider → cost/free-tier limits → checked-on date |
+| Do-not-copy | the original's colours, fonts, components and layouts **as text only** |
+| Engagement (Phase 2b) | core loop diagram, chosen/rejected mechanics, journeys, ethics checklist, measurement plan |
+| Later research | motion references, theme rationale, store-listing research — added when that research happens |
+
+Rules: text, tables and simple diagrams built from the file's text styles; **never** paste or trace the original app's screenshots, icons or colour swatches onto these boards (no-copy rule). Update the board whenever the markdown changes, and add the board's node id to `status.md`.
+
 Every feature row must point to a screen or flow, or say why none is needed.

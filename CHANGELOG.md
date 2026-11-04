@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.0
+- All research is written down in Figma too: a **00 Research** page with text boards (overview, reviews, competitors, pain points, features & screens, services & cost, do-not-copy, engagement, later research), labeled and sourced, kept in sync with the markdown. Never screenshots of the original app.
+
 ## 1.4.0
 - Update check at the start of every run (once per session): compares the installed version with the latest on GitHub and, when newer, asks *update now or continue?* Updates only on a yes; silent when up to date or offline. Every command runs it.
 
