@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.0
+- No random colours: every colour in the palette (brand, secondary, accent, semantic, neutrals) gets a written reason on the Figma Palette board — why this hue for this app, the research finding it answers, alternatives rejected, measured contrast, and how it differs from the original and competitors. Each of the three samples carries a "Why these colours" note.
+
 ## 1.9.0
 - The three theme samples are three separate designs built from scratch: each has its own theme, its own mini UI Kit (buttons, cards, inputs, nav), its own layout and navigation, and its own Section on `02 · Direction` — never a duplicate, recolour or reskin of another. A distinctness table (palette, type, icons, components, shapes, layout, navigation, imagery, motion) must differ in every row before they are shown. A rejected sample is rebuilt from scratch.
 

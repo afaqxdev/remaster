@@ -27,7 +27,7 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.9.0**
+Installed version: **1.10.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.

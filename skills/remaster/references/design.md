@@ -34,6 +34,7 @@ Then present **three theme concepts** for the user to choose from (see below) be
 - **Harmony:** accent and semantic colors (success/warning/error/info, or game states) are picked as a set — analogous or complementary to the brand hue, similar saturation and lightness so nothing looks muddy, neon or out of family.
 - **Contrast:** text ≥ 4.5:1 (≥ 3:1 for large text and UI shapes), measured, in every chosen theme; never rely on color alone (add icons/labels; offer a color-blind palette when color carries meaning).
 - **Dark theme** (when chosen) is designed, not inverted: lifted surfaces, slightly desaturated brand, same hierarchy.
+- **No random colours — every colour is justified in Figma.** Each colour (brand, secondary, accent, every semantic colour, the neutrals) gets a written reason on the Palette board, next to its swatch: why this hue for this app (audience, emotion, category, brand, content), the research finding it answers (linked to `01 · Research`), the alternatives considered and why they lost, its measured contrast, and how it differs from the original app and competitors. A colour without a reason is a default — replace it or justify it. Each of the three samples carries the same "Why these colours" note in its Section on `02 · Direction`.
 - **Show it:** build a **Palette** board on the Figma `02 · Direction` page — swatches with names, hex, light/dark, contrast ratios, and a strip showing the chosen distribution — and get it approved with the sample.
 
 ### App-aware direction — no default style
