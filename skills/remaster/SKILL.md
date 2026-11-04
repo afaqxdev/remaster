@@ -27,7 +27,7 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.10.0**
+Installed version: **1.12.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -44,10 +44,11 @@ Ask in a single message:
 4. New Flutter project, or an existing codebase (path)? Is source code available?
 5. Any existing design assets (brand, logo, fonts, Figma) to respect, and which deliverables do you need (Figma only, or Figma + Flutter code)?
 6. Monthly budget for paid services (APIs, backend, hosting, maps, AI, SMS…)? **0** = start from zero: free tiers, open-source and on-device options only. Otherwise a rough monthly amount.
+7. Who needs access to the Figma file? Email addresses (e.g. you, your developer, your client), and whether each can view or edit.
 
 With question 3, include the **"Supplying an APK or IPA"** guide from `references/research.md` (the skill never downloads binaries itself).
 
-Record the budget in `status.md` and `app-dossier.md`; it governs every service choice (`references/research.md` → Services & cost). **The budget changes which provider powers a feature, never the feature list, the design or its quality.** A 0 budget still gets every feature in the dossier, every screen and state, and the full premium design. With budget 0, never pick a paid-only service: find a free provider for the same feature and say what its free tier limits. If no free provider exists, keep the feature and ask the user how to power it — never drop, simplify or hide it on your own.
+Record the Figma access list (email + view/edit) in `status.md`; it is used when the file is created and again in the final README (Phase 10). Record the budget in `status.md` and `app-dossier.md`; it governs every service choice (`references/research.md` → Services & cost). **The budget changes which provider powers a feature, never the feature list, the design or its quality.** A 0 budget still gets every feature in the dossier, every screen and state, and the full premium design. With budget 0, never pick a paid-only service: find a free provider for the same feature and say what its free tier limits. If no free provider exists, keep the feature and ask the user how to power it — never drop, simplify or hide it on your own.
 
 If the user has no binary, continue without it and label findings `[inferred]`. **Check the design tooling now:** call the Figma MCP `whoami`; if it isn't connected, tell the user to authorize it via `/mcp`, or agree on the fallback (Figma-ready spec + `design-tokens.json` + SVG wireframes) before Phase 3. If an existing project is given, inspect its rules and structure now (read-only). Create the output folder `redesign/<app-slug>/`; all deliverables go there. With Figma connected, create (or reuse) the project's Figma file now with the structure in `references/figma-structure.md` (`00 · Cover`, `01 · Research` first), and record its link in `status.md`.
 
@@ -86,11 +87,11 @@ Read each reference file when you reach its phase — not before.
 | 5. Complete Figma design (every screen & state, responsive, chosen theme mode(s), a11y) | [references/design.md](references/design.md) | `design-system.md`, `screen-specifications.md`, `ux-flows.md` |
 | 6. Graphics & app icon (3 icon concepts → final + exports; custom icons, illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma `09 · App icon` and `10 · Graphics` pages, export-ready assets |
 | 7. Motion system + **key-moment prototypes in Figma** (success/correct action, level or task complete, error, splash, onboarding) | [references/motion-flutter.md](references/motion-flutter.md) | `motion-system.md`, Figma `11 · Motion` page |
-| 8. Development spec — **architecture & data contract** (folders, state management, GoRouter routes, models, repositories, mock data layer) + completeness audit | [references/build-prompt.md](references/build-prompt.md), [references/audit.md](references/audit.md) | `build-prompt.md`, `completeness-checklist.md` |
+| 8. Development spec — asks first: **state management** and **project structure** (options + recommendation); then **architecture & data contract** (folders, state management, GoRouter routes, models, repositories, mock data layer) + completeness audit | [references/build-prompt.md](references/build-prompt.md), [references/audit.md](references/audit.md) | `build-prompt.md`, `completeness-checklist.md` |
 | Store assets (any time after Gate 1) | [references/store-assets.md](references/store-assets.md) | Play/App Store screenshots + feature graphic (`/remaster-store-assets`) |
 | **GATE 2** | — | Explicit "yes" to convert Figma into Flutter |
 | 9. Flutter implementation — 9a design system & tokens · 9b screens & routing · 9c interactive states & mock data · 9d graphics, motion & real data | [references/implementation.md](references/implementation.md) | Flutter code, one sub-step at a time |
-| 10. Visual & technical audit (scripted) | [references/implementation.md](references/implementation.md) | `flutter analyze`, unit/widget/golden/integration tests, emulator screenshots diffed against Figma exports, fixes until criteria pass |
+| 10. Visual & technical audit (scripted) | [references/implementation.md](references/implementation.md) | `flutter analyze`, unit/widget/golden/integration tests, emulator screenshots diffed against Figma exports, fixes until criteria pass, then the final `README.md` (store-ready features + Figma link with verified access) |
 
 No app code is written in Phases 1–8 — everything before Gate 2 is research, Figma and specs.
 
@@ -104,7 +105,7 @@ Present the prototype (Figma link + screenshots of every screen in each chosen t
 
 ## Gate 2 (end of Phase 8)
 
-First run the **final Figma audit** (`figma-structure.md`) and show its page-by-page status; if anything required is IN PROGRESS or BLOCKED, say so plainly before asking. Ask: **"The Figma design is complete and audited. Shall I convert it into Flutter code?"** Restate the platform and key build choices (new vs existing project, state management, architecture) so the user can correct them. Start Phase 9 only on an explicit yes; otherwise stop with the design handoff: deliverables with paths, verified vs inferred, open questions, and the verified Figma link (or a clearly labeled Figma-ready spec).
+First run the **final Figma audit** (`figma-structure.md`) and show its page-by-page status; if anything required is IN PROGRESS or BLOCKED, say so plainly before asking. Ask: **"The Figma design is complete and audited. Shall I convert it into Flutter code?"** Restate the platform and key build choices (new vs existing project, the state management and project structure the user chose in Phase 8) so the user can correct them. Start Phase 9 only on an explicit yes; otherwise stop with the design handoff: deliverables with paths, verified vs inferred, open questions, and the verified Figma link (or a clearly labeled Figma-ready spec).
 
 ## Token efficiency
 

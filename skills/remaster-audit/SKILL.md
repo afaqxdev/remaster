@@ -12,3 +12,4 @@ Run **Phase 10** of the `remaster` workflow.
 2. Run every step (static analysis, tests, goldens, emulator screenshots vs Figma via `get_screenshot`, diff, performance, accessibility, reduced motion).
 3. Fix what fails and repeat until the acceptance criteria in `build-prompt.md` pass.
 4. Report honestly: passed, fixed, not verified.
+5. Write the final `README.md` (`implementation.md` → Phase 10 step 7): verified main features for the store description, the store description draft, and the Figma link with each access email verified in the Share dialog.

@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.10.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.12.0-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -49,7 +49,7 @@ It takes the *idea* from the original app, never its design.
 
 | Phase | What happens | You get |
 |---|---|---|
-| **0 · Discovery** | App, platform, optional APK/IPA (with a safe "supply it yourself" guide), project, assets, **budget** (0 = free providers only; features and design stay the same) | `status.md` |
+| **0 · Discovery** | App, platform, optional APK/IPA (with a safe "supply it yourself" guide), project, assets, **budget**, Figma access emails (0 = free providers only; features and design stay the same) | `status.md` |
 | **1–2 · Research** | Store listing, review themes, 2–4 competitors, missing features, services & cost (free alternatives on a 0 budget) | `app-dossier.md` + do-not-copy list, also written on the Figma **01 · Research** page |
 | **2b · Engagement** | Reasons users return or leave, core loop, chosen mechanics (progress, rewards, discovery, optional streaks, notifications), ethics checklist, measurement plan — **you approve before any retention UI** | `engagement-retention.md` |
 | **3 · Direction** | Brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
@@ -58,10 +58,10 @@ It takes the *idea* from the original app, never its design.
 | **5 · Full design** | Every screen and state (loading, empty, error, offline…), responsive, accessible | `design-system.md`, `screen-specifications.md`, `ux-flows.md`, `design-tokens.json` |
 | **6 · Icon & graphics** | 3 app-icon concepts → final + Android/iOS exports, custom icons, illustrations | Figma `09 · App icon` & `10 · Graphics` pages |
 | **7 · Motion** | Success, level-complete, errors, splash, onboarding as Figma Motion timelines | `motion-system.md` |
-| **8 · Dev spec** | Architecture, DI, routes, data contract, mock data, acceptance criteria | `build-prompt.md`, completeness checklist |
+| **8 · Dev spec** | You pick the state management (Riverpod, Bloc, Provider, GetX…) and project structure (feature-first, layer-first, MVVM…); then architecture, DI, routes, data contract, mock data, acceptance criteria | `build-prompt.md`, completeness checklist |
 | **⛔ Gate 2** | "The Figma design is complete and audited. Shall I convert it into Flutter code?" | — |
 | **9 · Flutter** | 9a tokens & widgets → 9b screens & routes → 9c states with injected mocks → 9d graphics, motion, real data | Flutter code |
-| **10 · Audit** | `flutter analyze`, unit/widget/golden/integration tests, emulator vs Figma diff, perf, a11y | Pass/fix report |
+| **10 · Audit** | `flutter analyze`, unit/widget/golden/integration tests, emulator vs Figma diff, perf, a11y | Pass/fix report + final `README.md`: chosen state management and folder structure, store-ready main features and the Figma link, shared and verified for everyone on your access list |
 
 ## Figma file structure
 

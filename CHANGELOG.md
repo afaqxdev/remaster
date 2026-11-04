@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.0
+- Phase 8 starts by asking which **state management** (Riverpod, Bloc/Cubit, Provider, GetX, or other) and which **project structure** (feature-first clean, feature-first simple, layer-first, MVVM) to use — with trade-offs and a recommendation, never picked silently. Existing projects are asked "Keep this?".
+- The final `README.md` documents both choices with the real `lib/` folder tree.
+
+## 1.11.0
+- Step 0 asks who needs Figma access (emails, view or edit).
+- Phase 10 ends with a final `README.md`: the built and verified main features that must go in the Play Store / App Store description, a store description draft (short ≤ 80 chars, full ≤ 4,000), and the Figma link with an access table — every email shared through Figma's Share dialog and verified there, or marked NOT SHARED with the reason.
+
 ## 1.10.0
 - No random colours: every colour in the palette (brand, secondary, accent, semantic, neutrals) gets a written reason on the Figma Palette board — why this hue for this app, the research finding it answers, alternatives rejected, measured contrast, and how it differs from the original and competitors. Each of the three samples carries a "Why these colours" note.
 

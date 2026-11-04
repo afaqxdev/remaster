@@ -2,6 +2,25 @@
 
 After Phase 4, write a short version that covers only the approved sample. In Phase 8, rewrite it as the full prompt that maps **every Figma screen, component, asset, interaction and animation** to its implementation, and documents dependencies, project conventions, localization, accessibility and acceptance criteria. It must let Claude implement the design without guessing: link to the other deliverables for detail, but put every decision that affects code in the prompt itself.
 
+## Ask first: state management and project structure (start of Phase 8)
+Before writing the spec, ask both in one message, with options and a recommendation for this app. Never pick silently.
+
+**"Which state management do you want?"**
+1. **Riverpod** (recommended for most new apps) — compile-safe, easy to test, dependency injection built in.
+2. **Bloc / Cubit** — explicit events and states; suits larger teams and complex flows; more boilerplate.
+3. **Provider** — simplest; fine for small apps with little shared state.
+4. **GetX** — fast to write, but mixes navigation, DI and state; harder to test and scale.
+Other choices (MobX, Signals, …) are welcome.
+
+**"Which project structure do you want?"** — show each as a short folder tree:
+1. **Feature-first, clean architecture** (recommended for most apps) — `lib/core/…`, `lib/features/<feature>/{data,domain,presentation}`.
+2. **Feature-first, simple** — `lib/features/<feature>/{models,screens,widgets,state}`; less layering for small apps.
+3. **Layer-first** — `lib/{data,domain,presentation}/<feature>`; one layer per folder.
+4. **MVVM** — `lib/{models,views,viewmodels,services}`.
+
+**Existing project:** detect what it already uses, show it, and ask "Keep this?" — changing it needs a reason and the user's yes.
+Record both answers in `status.md` and in §2 below; Gate 2 restates them; the final `README.md` documents them (`implementation.md` → Phase 10 step 7).
+
 ## Template
 
 ```markdown
@@ -16,11 +35,11 @@ APPROVED-PLACEHOLDER. If something is ambiguous, ask.
 Purpose, audience, target platform(s): <Android | iOS | Both>. Verified features vs assumptions.
 
 ## 2. Architecture & data contract (required before Phase 9)
-- **Folder structure:** `lib/{app, core/theme, core/widgets, core/routing, features/<feature>/{data,domain,presentation}, l10n}` — or the existing project's structure.
-- **State management:** the project's existing choice; for a new app the one the user confirmed at Gate 2 (default Riverpod). Never `setState` sprawl across large screens.
+- **Folder structure:** the structure the user chose (full folder tree), or the existing project's.
+- **State management:** the user's choice, or the existing project's. Never `setState` sprawl across large screens.
 - **Navigation:** GoRouter route table — name, path, params, transition, guards, deep links (e.g., `/c/:code` for challenges), `StatefulShellRoute` for tabs.
 - **Data contract:** every model (fields, types, nullability, JSON keys) and every repository interface (methods, errors) per feature.
-- **Dependency injection & mock data layer:** every repository/service is an interface injected via DI (Riverpod providers / `get_it` / constructors). Mock implementations + fixtures cover every state in `screen-specifications.md` (empty, loading, error, offline, success) and are selected by DI overrides, so 9b–9c run without a backend and 9d swaps to real implementations with zero UI changes.
+- **Dependency injection & mock data layer:** every repository/service is an interface injected via DI matching the chosen state management (Riverpod providers, Bloc + `get_it`, Provider, constructors). Mock implementations + fixtures cover every state in `screen-specifications.md` (empty, loading, error, offline, success) and are selected by DI overrides, so 9b–9c run without a backend and 9d swaps to real implementations with zero UI changes.
 - **Persistence & services:** local storage choice, analytics/ads/billing boundaries behind interfaces.
 - **Engagement:** approved mechanics' logic (progress, rewards, streak rules incl. freeze/repair), notification schedule, permission timing and per-type controls, and the analytics events from the measurement plan in `engagement-retention.md` — all behind interfaces.
 
@@ -29,8 +48,8 @@ Purpose, audience, target platform(s): <Android | iOS | Both>. Verified features
 - Existing app: audit first; keep its architecture, state management and business logic;
   restyle without replacing working logic.
 - Stack (unless the project already uses something else): go_router (StatefulShellRoute for tabs),
-  <state mgmt: Riverpod by default>, `animations` package, <fonts via google_fonts or bundled>.
-- Folder structure: lib/{app, theme, widgets, features/<feature>/{data,ui}, routing, l10n}.
+  <the chosen state management>, `animations` package, <fonts via google_fonts or bundled>.
+- Folder structure: the one the user chose (§2).
 
 ## 3. Design tokens
 Paste final tokens: colors (per chosen theme mode), text styles, spacing, radii, elevation, motion.
