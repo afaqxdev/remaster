@@ -2,7 +2,7 @@
 
 No screen is designed or coded until a complete, original UI Kit exists and has been checked. A redesign that only changes colours or backgrounds is a failure — redo it.
 
-## 1. Build the kit (Figma *Foundations* + *Components* pages, exported to `design-tokens.json`)
+## 1. Build the kit (Figma `03 · Foundations` + `04 · Components` pages, exported to `design-tokens.json`)
 | Area | Must define |
 |---|---|
 | Colours | primary, secondary, accent, background, surface levels, text (primary/secondary), border, success, warning, error, disabled, scrim — light **and** dark |

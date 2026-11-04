@@ -27,7 +27,7 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.5.0**
+Installed version: **1.6.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -49,7 +49,7 @@ With question 3, include the **"Supplying an APK or IPA"** guide from `reference
 
 Record the budget in `status.md` and `app-dossier.md`; it governs every service choice (`references/research.md` → Services & cost). **The budget changes which provider powers a feature, never the feature list, the design or its quality.** A 0 budget still gets every feature in the dossier, every screen and state, and the full premium design. With budget 0, never pick a paid-only service: find a free provider for the same feature and say what its free tier limits. If no free provider exists, keep the feature and ask the user how to power it — never drop, simplify or hide it on your own.
 
-If the user has no binary, continue without it and label findings `[inferred]`. **Check the design tooling now:** call the Figma MCP `whoami`; if it isn't connected, tell the user to authorize it via `/mcp`, or agree on the fallback (Figma-ready spec + `design-tokens.json` + SVG wireframes) before Phase 3. If an existing project is given, inspect its rules and structure now (read-only). Create the output folder `redesign/<app-slug>/`; all deliverables go there. With Figma connected, create (or reuse) the project's Figma file now, with a **00 Research** page first, and record its link in `status.md`.
+If the user has no binary, continue without it and label findings `[inferred]`. **Check the design tooling now:** call the Figma MCP `whoami`; if it isn't connected, tell the user to authorize it via `/mcp`, or agree on the fallback (Figma-ready spec + `design-tokens.json` + SVG wireframes) before Phase 3. If an existing project is given, inspect its rules and structure now (read-only). Create the output folder `redesign/<app-slug>/`; all deliverables go there. With Figma connected, create (or reuse) the project's Figma file now with the structure in `references/figma-structure.md` (`00 · Cover`, `01 · Research` first), and record its link in `status.md`.
 
 ## Skills per phase (load only what the current phase needs)
 
@@ -57,7 +57,7 @@ Before using a skill, check it is installed and read its instructions once; if i
 
 | Phase | Load | Never load here |
 |---|---|---|
-| 0–2 Discovery & research | WebSearch/WebFetch/`curl`; `competitive-teardown` (competitor analysis); `ux-researcher-designer` (personas, journeys from reviews); `reverse-engineer-anything` only if a binary is supplied; Figma MCP (`figma-use`) for the **00 Research** boards | design skills, Ponytail |
+| 0–2 Discovery & research | WebSearch/WebFetch/`curl`; `competitive-teardown` (competitor analysis); `ux-researcher-designer` (personas, journeys from reviews); `reverse-engineer-anything` only if a binary is supplied; Figma MCP (`figma-use`) for the **01 · Research** boards | design skills, Ponytail |
 | 2b Engagement | WebSearch/WebFetch (reference apps, only when it changes a decision); `ux-researcher-designer` (reasons to return/abandon); `product-analytics` or `experiment-designer` (measurement plan) if installed | design skills, Ponytail |
 | 3–4 Direction & prototype | `ui-ux-pro-max`, `emil-design-eng`, `ui-design-system` (tokens); `apple-hig-expert` only if iOS is a target; Figma MCP (`figma-use`, `figma-generate-design`) | Ponytail, Flutter tooling |
 | 5–7 Full design, graphics, motion | Figma MCP + `figma-use-motion` (timelines) — read `references/motion-research.md`; `ui-design-system` (component docs); `apple-hig-expert` (iOS only); `design` (icons/app icon) or `brand` when making graphics; `design:design-critique` / `design:accessibility-review` for reviews; `animate` for motion decisions | Ponytail, Flutter tooling |
@@ -68,7 +68,9 @@ Alternatives when a first choice is unavailable: `design-system`, `typeui-fundam
 
 Record the tools and sources that materially shaped the result in a `## Sources & tools` section of `app-dossier.md`.
 
-**Research lives in Figma too.** Every research step (Phases 1–2, Services & cost, 2b engagement, and any later research such as motion references, store-listing or theme rationale) is written down on the Figma file's **00 Research** page as readable text boards, in the same pass as the markdown — never left only in chat or only in markdown. See `references/research.md` → Research boards in Figma. If Figma isn't connected yet, write the markdown, note "Figma research boards pending" in `status.md`, and create the boards as soon as it is.
+**One Figma structure.** Every project's Figma file uses the same numbered pages, naming and status badges from `references/figma-structure.md` (`00 · Cover` → `13 · Handoff`).
+
+**Research lives in Figma too.** Every research step (Phases 1–2, Services & cost, 2b engagement, and any later research such as motion references, store-listing or theme rationale) is written down on the Figma file's **01 · Research** page as readable text boards, in the same pass as the markdown — never left only in chat or only in markdown. See `references/research.md` → Research boards in Figma. If Figma isn't connected yet, write the markdown, note "Figma research boards pending" in `status.md`, and create the boards as soon as it is.
 
 ## Phases
 
@@ -82,8 +84,8 @@ Read each reference file when you reach its phase — not before.
 | 4. **UI Kit, then Figma prototype** (3 theme concepts → user pick → validated kit board → smallest representative screen set in light + dark, no code) | [references/design.md](references/design.md) | Figma Foundations + prototype screens, `sample-design.md`, draft `build-prompt.md` |
 | **GATE 1** | — | User approves style, colors, type, layout, navigation, graphics, motion direction |
 | 5. Complete Figma design (every screen & state, responsive, dark mode, a11y) | [references/design.md](references/design.md) | `design-system.md`, `screen-specifications.md`, `ux-flows.md` |
-| 6. Graphics & app icon (3 icon concepts → final + exports; custom icons, illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma *App icon* and *Graphics* pages, export-ready assets |
-| 7. Motion system + **key-moment prototypes in Figma** (success/correct action, level or task complete, error, splash, onboarding) | [references/motion-flutter.md](references/motion-flutter.md) | `motion-system.md`, Figma *Motion — key moments* page |
+| 6. Graphics & app icon (3 icon concepts → final + exports; custom icons, illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma `09 · App icon` and `10 · Graphics` pages, export-ready assets |
+| 7. Motion system + **key-moment prototypes in Figma** (success/correct action, level or task complete, error, splash, onboarding) | [references/motion-flutter.md](references/motion-flutter.md) | `motion-system.md`, Figma `11 · Motion` page |
 | 8. Development spec — **architecture & data contract** (folders, state management, GoRouter routes, models, repositories, mock data layer) + completeness audit | [references/build-prompt.md](references/build-prompt.md), [references/audit.md](references/audit.md) | `build-prompt.md`, `completeness-checklist.md` |
 | Store assets (any time after Gate 1) | [references/store-assets.md](references/store-assets.md) | Play/App Store screenshots + feature graphic (`/remaster-store-assets`) |
 | **GATE 2** | — | Explicit "yes" to convert Figma into Flutter |

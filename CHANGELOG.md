@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.0
+- One Figma file structure for every project (`references/figma-structure.md`): `00 · Cover`, `01 · Research`, `02 · Direction`, `03 · Foundations`, `04 · Components`, `05 · Flows`, `06 · Prototype`, `07 · Screens`, `08 · States`, `09 · App icon`, `10 · Graphics`, `11 · Motion`, `12 · Store assets`, `13 · Handoff`, `— Archive`; frame naming `<feature>/<screen>/<state>/<theme>`; Draft → In review → Approved badges. All guides use these page names.
+
 ## 1.5.0
 - All research is written down in Figma too: a **00 Research** page with text boards (overview, reviews, competitors, pain points, features & screens, services & cost, do-not-copy, engagement, later research), labeled and sourced, kept in sync with the markdown. Never screenshots of the original app.
 

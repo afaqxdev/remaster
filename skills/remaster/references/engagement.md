@@ -68,7 +68,7 @@ Specify:
 7. Ethical checklist (section 5) with each item ticked or explained.
 8. Measurement plan: activation (first value reached), meaningful repeat use (core action, not opens), D1/D7/D30 retention cohorts, feature adoption, completion/conversion outcomes, notification opt-in and opt-out — event names, properties and success thresholds.
 
-Also put it on the Figma **00 Research** page as the *Engagement* board (`research.md` → Research boards in Figma) — core loop diagram, mechanics, journeys, ethics checklist, measurement plan.
+Also put it on the Figma **01 · Research** page as the *Engagement* board (`research.md` → Research boards in Figma) — core loop diagram, mechanics, journeys, ethics checklist, measurement plan.
 
 ## Engagement approval (before Phase 3)
 Present the loop, chosen mechanics with their expected user benefit, and the ethical checklist. Retention-specific UI and functionality are added **only after the user approves**; record the approval in `status.md`. Revise as often as needed.

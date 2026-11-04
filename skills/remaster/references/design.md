@@ -29,7 +29,7 @@ Then present **three theme concepts** for the user to choose from (see below) be
 - **Harmony:** accent and semantic colors (success/warning/error/info, or game states) are picked as a set — analogous or complementary to the brand hue, similar saturation and lightness so nothing looks muddy, neon or out of family.
 - **Contrast:** text ≥ 4.5:1 (≥ 3:1 for large text and UI shapes), measured, in both themes; never rely on color alone (add icons/labels; offer a color-blind palette when color carries meaning).
 - **Dark theme** is designed, not inverted: lifted surfaces, slightly desaturated brand, same hierarchy.
-- **Show it:** build a **Palette** board on the Figma Foundations page — swatches with names, hex, light/dark, contrast ratios, and a strip showing the chosen distribution — and get it approved with the sample.
+- **Show it:** build a **Palette** board on the Figma `02 · Direction` page — swatches with names, hex, light/dark, contrast ratios, and a strip showing the chosen distribution — and get it approved with the sample.
 
 ### App-aware direction — no default style
 Every app gets its own design system. Derive each decision from this app's problem, audience, features, differentiators, desired emotion, category conventions, existing brand assets and competitor research — never from a previous project or a house template.
@@ -132,8 +132,8 @@ Information architecture; navigation hierarchy (primary, secondary, nested); rou
 For **every** screen in the dossier: purpose, user intent, entry/exit, layout and hierarchy, components, real copy, primary/secondary actions, interactions, validation, loading/empty/error/success/disabled states, responsive behavior, accessibility (semantic labels, focus order, 48dp touch targets), motion. Don't stop after the attractive screens.
 
 ### Figma
-If the Figma MCP is authorized: load `/figma-use`, create the file and pages — Cover & direction; Foundations (variables for color/spacing/radius, text styles); Typography, colors, icons, spacing; Components & variants (Auto Layout); Navigation & UX flows; Wireframes; Motion — key moments (Smart Animate keyframe prototypes, see `motion-flutter.md`); Final screens (Android and iOS frames when both; light and dark; responsive frames for small phone / tablet where required); States (loading, empty, error, success, permission, offline); Prototype; Motion specs; Handoff notes. Verify the file exists before sharing its link.
-If not authorized: tell the user it needs authorizing via `/mcp`, and write `figma-spec.md` with the same page structure — clearly labeled as a spec, no invented URL.
+If the Figma MCP is authorized: load `/figma-use` and use the page structure, naming and status badges in `references/figma-structure.md` (`00 · Cover` … `13 · Handoff`). Verify the file exists before sharing its link.
+If not authorized: tell the user it needs authorizing via `/mcp`, and write `figma-spec.md` with the page structure from `figma-structure.md` — clearly labeled as a spec, no invented URL.
 
 ### Responsive & accessible
 Phone sizes and aspect ratios, safe areas, text scaling to 200%, keyboard behavior in forms, Android vs iOS differences (back gesture, system UI, pickers, haptics), tablets if relevant, orientation, contrast, screen-reader labels, reduced motion, localization and RTL where relevant. No fixed layouts that break.

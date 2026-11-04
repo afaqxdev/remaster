@@ -29,7 +29,7 @@ Plan graphics as part of the design system, not as decoration added at the end.
 2. **One graphic language:** derive illustrations from the brand motif (shapes, palette tokens, corner radii, stroke weight) so they look made for this app. Same light direction, same stroke, same palette in every graphic; light and dark variants.
 3. **Icons:** one consistent set (e.g., a rounded 1.75–2px stroke family) tuned to the type; key product icons (the app's core actions and rewards) drawn custom in the same style. No emoji or mixed icon families.
 4. **How to make them:** vector first — build in Figma from shapes/SVG (`use_figma`, `createNodeFromSvg`) or with the `design` skill's SVG icon generation. Raster hero art only if the style needs it: Figma `generate_image` (tell the user AI credits were used) or user-supplied assets. Never stock clip-art, and never the original app's graphics.
-5. **In Figma:** a **Graphics** page with the icon set as components, each illustration as a component with light/dark variants, and export settings (SVG; PNG @1x/2x/3x only for raster).
+5. **In Figma:** a **`10 · Graphics`** page with the icon set as components, each illustration as a component with light/dark variants, and export settings (SVG; PNG @1x/2x/3x only for raster).
 6. **Animated graphics:** only when motion adds meaning (celebration, onboarding demo). Specify as Lottie or Rive with a size budget; static fallback for reduced motion.
 
 ## Phase 6 — App icon (a separate product-design deliverable, static)
@@ -39,7 +39,7 @@ Plan graphics as part of the design system, not as decoration added at the end.
 - **iOS (App Store):** single 1024×1024 PNG, no transparency, no pre-rounded corners (the system masks it); provide **dark** and **tinted** variants for iOS 18+.
 - **Icon review (all must pass):** silhouette readable as a black shape; contrast between foreground and background; recognizable at 48 and 29px; survives every platform mask (circle, squircle, rounded square, iOS); export quality (crisp edges, correct sizes, no transparency on iOS, safe zone on Android).
 - **Checks before finalizing:** view at 1024, 180, 48 and 29px; on light, dark and busy wallpapers; in grayscale; inside every mask shape; next to the category's top store icons (as a store-grid check — not to borrow their design). It must be distinctive and production-ready.
-- **In Figma:** an **App icon** page with the concept sketches, the final layered icon, every mask preview, light/dark/tinted/monochrome variants, and export slices for every size above.
+- **In Figma:** a **`09 · App icon`** page with the concept sketches, the final layered icon, every mask preview, light/dark/tinted/monochrome variants, and export slices for every size above.
 - **Flutter:** generate platform icons with `flutter_launcher_icons` from the exported layers (adaptive + monochrome for Android, 1024 master for iOS).
 
 ## Splash, onboarding and micro-interaction motion

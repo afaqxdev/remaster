@@ -105,7 +105,7 @@ Budget: <0 (free only) | ~<amount>/month>   (user's choice, Step 0)
 ## Sources & tools
 ```
 
-## Research boards in Figma (page **00 Research**, kept in sync with the markdown)
+## Research boards in Figma (page **01 · Research**, kept in sync with the markdown)
 Write the research into the Figma file as clear, readable text boards — one frame per topic, left to right, each titled and dated, every claim labeled `[verified]`/`[inferred]`/`[assumption]` with its source:
 
 | Board | Contents |

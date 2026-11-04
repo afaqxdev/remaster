@@ -11,4 +11,4 @@ Run **Phase 2b** of the `remaster` workflow.
 1. Read `status.md` and `app-dossier.md` (run `/remaster-research` first if there is no dossier).
 2. Read the `remaster` skill's `SKILL.md` (rules) and `references/engagement.md`.
 3. Research reference apps only as far as decisions need; define the core loop; pick the smallest set of mechanics with justification and priority; design the retention UX; tick the ethical checklist; write the measurement plan.
-4. Write `engagement-retention.md` and its *Engagement* board on the Figma **00 Research** page, present the loop, mechanics and expected user benefit, and **stop for approval**. Record the decision in `status.md`. No retention-specific UI before approval.
+4. Write `engagement-retention.md` and its *Engagement* board on the Figma **01 · Research** page, present the loop, mechanics and expected user benefit, and **stop for approval**. Record the decision in `status.md`. No retention-specific UI before approval.

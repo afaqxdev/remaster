@@ -54,7 +54,7 @@ Brand-led, not a screenshot collage: app mark + 2–5-word tagline + one hero UI
 
 ## 7. Workflow
 Brief → narrative → 1–3 directions (frames 1–2) → user choice → full set → self-review → user review → export all sizes and locales.
-- Figma page **"Store assets"**: frames named `play/phone/01-value`, `appstore/iphone69/01-value`, `play/feature-graphic`; captions as kit text styles; backgrounds/motif as components.
+- Figma page **`12 · Store assets`**: frames named `play/phone/01-value`, `appstore/iphone69/01-value`, `play/feature-graphic`; captions as kit text styles; backgrounds/motif as components.
 - Self-review each frame: thumbnail test (~200 px wide), contrast, copy lengths, policy list, story order, consistency with icon and splash, safe area.
 
 ## 8. Export & hand-off
