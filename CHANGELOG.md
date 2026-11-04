@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.9.0
+- The three theme samples are three separate designs built from scratch: each has its own theme, its own mini UI Kit (buttons, cards, inputs, nav), its own layout and navigation, and its own Section on `02 · Direction` — never a duplicate, recolour or reskin of another. A distinctness table (palette, type, icons, components, shapes, layout, navigation, imagery, motion) must differ in every row before they are shown. A rejected sample is rebuilt from scratch.
+
 ## 1.8.0
 - Figma population rules: a page counts only when it holds real designed content — never titles, empty frames, placeholders or pasted images. Pages are built progressively per phase, visually verified with screenshots (metadata is not verification), and tracked as COMPLETE / IN PROGRESS / BLOCKED / NOT STARTED with deliverable-based percentages on `00 · Cover` and in `figma-audit.md`. A final page-by-page Figma audit runs before Gate 2.
 - Page contents extended: team and version on the cover, personas and evidence-linked UX decisions in research, low-fidelity wireframes in flows, accessibility and responsive variants in states.

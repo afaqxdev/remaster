@@ -27,7 +27,7 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.8.0**
+Installed version: **1.9.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -81,7 +81,7 @@ Read each reference file when you reach its phase — not before.
 | 1–2. Research & app dossier (store, reviews, competitors, flows; binary if supplied) | [references/research.md](references/research.md) | `app-dossier.md` — feature inventory, user journeys, pain points, competitor notes, do-not-copy list |
 | 2b. Engagement, retention & habit design (loop, smallest set of mechanics, retention UX, ethics, measurement) → **user approval** | [references/engagement.md](references/engagement.md) | `engagement-retention.md` |
 | 3. Visual direction & design skills (asks first: **light, dark or both?**) | [references/design.md](references/design.md), [references/visual-quality.md](references/visual-quality.md) | `design-direction.md` — colors, type, spacing, shapes, icon style, illustration style, motion principles, light/dark |
-| 4. **UI Kit, then Figma prototype** (3 theme concepts → user pick → validated kit board → smallest representative screen set in the chosen theme mode(s), no code) | [references/design.md](references/design.md) | Figma Foundations + prototype screens, `sample-design.md`, draft `build-prompt.md` |
+| 4. **UI Kit, then Figma prototype** (3 fully separate theme concepts — own theme, components, layout — → user pick → validated kit board → smallest representative screen set in the chosen theme mode(s), no code) | [references/design.md](references/design.md) | Figma Foundations + prototype screens, `sample-design.md`, draft `build-prompt.md` |
 | **GATE 1** | — | User approves style, colors, type, layout, navigation, graphics, motion direction |
 | 5. Complete Figma design (every screen & state, responsive, chosen theme mode(s), a11y) | [references/design.md](references/design.md) | `design-system.md`, `screen-specifications.md`, `ux-flows.md` |
 | 6. Graphics & app icon (3 icon concepts → final + exports; custom icons, illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma `09 · App icon` and `10 · Graphics` pages, export-ready assets |

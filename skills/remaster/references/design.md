@@ -43,7 +43,23 @@ Every app gets its own design system. Derive each decision from this app's probl
 
 ### Three theme concepts (before the UI Kit)
 Create **three clearly different art directions for this app** — never the same three themes across projects — and show them side by side. Each differs in colour system, typography personality, iconography style, component treatment (buttons, cards, nav, inputs, tabs, borders, radii), layout and density, visual assets (photography / illustration / texture / 3D / data viz) and motion personality — not the same template with a new accent.
-For each concept give: a memorable name · why it suits this app (one or two lines) · palette with HEX · typography and iconography · component and layout styling · strengths and trade-offs · and, when tools allow, **one comparable sample screen** built from the same real app content (same screen, same data — only the direction changes).
+For each concept give: a memorable name · why it suits this app (one or two lines) · palette with HEX · typography and iconography · component and layout styling · strengths and trade-offs · and, when tools allow, **one comparable sample screen** built from the same real app content (same screen, same data — the direction, components, layout and navigation all change).
+
+**Three samples, three separate designs — built from scratch, each on its own.** Every concept gets its own theme (palette, type, icons), its own **mini UI Kit** (its own buttons, cards, inputs, chips, nav bar, list rows — drawn for that concept, never a shared component with a different variant or colour), and its own **layout and navigation** (e.g. bottom tabs vs. rail vs. single stack; cards vs. full-bleed vs. editorial list; dense vs. airy). Never build Sample 2 or 3 by duplicating, recolouring or re-skinning Sample 1. In Figma each concept is its own Section on `02 · Direction` with its own components; nothing is shared between the three. When the user rejects a sample, rebuild it from scratch — don't patch the old one.
+
+**Distinctness check (before showing them):** fill this table. If two concepts share a cell, redo one of them until every row differs.
+
+| | Sample 1 | Sample 2 | Sample 3 |
+|---|---|---|---|
+| Palette & colour role | | | |
+| Type pairing | | | |
+| Icon style | | | |
+| Components (button, card, input, nav) | | | |
+| Shape & radii, borders, elevation | | | |
+| Layout & density | | | |
+| Navigation pattern | | | |
+| Imagery | | | |
+| Motion personality | | | |
 Respect mandatory branding (explore three directions within it), accessibility and platform rules; don't trade usability for difference. Keep it concise. Ask: **"Which visual direction would you like to proceed with: Theme 1, Theme 2, or Theme 3?"** — combinations or refinements are welcome. The chosen direction is then refined into the UI Kit; the approval gates still apply.
 - **Existing designs:** keep required functionality, established brand assets and explicit constraints; improve weak decisions; don't reproduce an old design just because it exists, and don't discard established branding without a reason.
 - Research (competitors, category patterns, current trends) when it changes a decision; skip it when it wouldn't.
