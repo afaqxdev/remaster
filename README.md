@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.7.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -74,7 +74,7 @@ Every project gets the same Figma file layout ([details](skills/remaster/referen
 12 · Store assets 13 · Handoff      — Archive
 ```
 
-Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a `Draft → In review → Approved` badge.
+Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a `Draft → In review → Approved` badge. Pages are created phase by phase, filled with real designs, checked by screenshot and tracked as COMPLETE / IN PROGRESS / BLOCKED / NOT STARTED — an empty page never counts as progress.
 
 ## Commands
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+- Figma population rules: a page counts only when it holds real designed content — never titles, empty frames, placeholders or pasted images. Pages are built progressively per phase, visually verified with screenshots (metadata is not verification), and tracked as COMPLETE / IN PROGRESS / BLOCKED / NOT STARTED with deliverable-based percentages on `00 · Cover` and in `figma-audit.md`. A final page-by-page Figma audit runs before Gate 2.
+- Page contents extended: team and version on the cover, personas and evidence-linked UX decisions in research, low-fidelity wireframes in flows, accessibility and responsive variants in states.
+
 ## 1.7.0
 - The design phase starts by asking **"Light theme, dark theme, or both?"** (with a recommendation for the app). The answer is saved in `status.md`, `design-direction.md` and on `00 · Cover`, and every later step (palette, kit, prototype, screens, store screenshots, tokens, golden tests) is built only for the chosen mode(s). OS-required icon variants are still produced.
 

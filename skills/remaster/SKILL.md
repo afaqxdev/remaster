@@ -27,7 +27,7 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.7.0**
+Installed version: **1.8.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -68,7 +68,7 @@ Alternatives when a first choice is unavailable: `design-system`, `typeui-fundam
 
 Record the tools and sources that materially shaped the result in a `## Sources & tools` section of `app-dossier.md`.
 
-**One Figma structure.** Every project's Figma file uses the same numbered pages, naming and status badges from `references/figma-structure.md` (`00 · Cover` → `13 · Handoff`).
+**One Figma structure, really populated.** Every project's Figma file uses the same numbered pages, naming and status badges from `references/figma-structure.md` (`00 · Cover` → `13 · Handoff`). Pages are created progressively, each filled with real designed content and visually verified with a screenshot; an empty or title-only page is never progress. Track every page as COMPLETE / IN PROGRESS / BLOCKED / NOT STARTED in the page tracker, and run the final Figma audit before Gate 2.
 
 **Research lives in Figma too.** Every research step (Phases 1–2, Services & cost, 2b engagement, and any later research such as motion references, store-listing or theme rationale) is written down on the Figma file's **01 · Research** page as readable text boards, in the same pass as the markdown — never left only in chat or only in markdown. See `references/research.md` → Research boards in Figma. If Figma isn't connected yet, write the markdown, note "Figma research boards pending" in `status.md`, and create the boards as soon as it is.
 
@@ -104,7 +104,7 @@ Present the prototype (Figma link + screenshots of every screen in each chosen t
 
 ## Gate 2 (end of Phase 8)
 
-Ask: **"The Figma design is complete and audited. Shall I convert it into Flutter code?"** Restate the platform and key build choices (new vs existing project, state management, architecture) so the user can correct them. Start Phase 9 only on an explicit yes; otherwise stop with the design handoff: deliverables with paths, verified vs inferred, open questions, and the verified Figma link (or a clearly labeled Figma-ready spec).
+First run the **final Figma audit** (`figma-structure.md`) and show its page-by-page status; if anything required is IN PROGRESS or BLOCKED, say so plainly before asking. Ask: **"The Figma design is complete and audited. Shall I convert it into Flutter code?"** Restate the platform and key build choices (new vs existing project, state management, architecture) so the user can correct them. Start Phase 9 only on an explicit yes; otherwise stop with the design handoff: deliverables with paths, verified vs inferred, open questions, and the verified Figma link (or a clearly labeled Figma-ready spec).
 
 ## Token efficiency
 

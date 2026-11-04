@@ -19,6 +19,7 @@ Walk `app-dossier.md` line by line against the deliverables. Don't declare done 
 - [ ] Platform specifics respected for the chosen platform(s)
 - [ ] Unknowns documented as open questions, not guessed
 - [ ] Figma: real file verified, or spec clearly labeled as such
+- [ ] Final Figma audit done (`figma-structure.md`): every page COMPLETE, or IN PROGRESS / BLOCKED stated with reasons; each page visually verified by screenshot, not by metadata; counts reported for pages created vs populated, components, screens, prototype connections, exported assets
 - [ ] Nothing reused from the original app's brand assets
 - [ ] App icon: static, distinctive at 48/29px, adaptive + monochrome (Android) and 1024 + dark/tinted (iOS) exports ready
 - [ ] Icon, splash, onboarding illustrations and in-app icons share one style; every graphic/animation has a purpose; all assets original or licensed
