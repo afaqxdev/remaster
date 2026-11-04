@@ -2,6 +2,11 @@
 
 ## Phase 3 — Visual direction (`design-direction.md`)
 
+### Theme mode (ask first, every time the design phase starts)
+Before any concept, ask in one line: **"Light theme, dark theme, or both?"** — with a one-line recommendation for this app (e.g. a reading or night-use app → both; a bright kids' game → light). Record the answer as `Theme mode: light | dark | both` in `status.md` and at the top of `design-direction.md`, and put it on `00 · Cover`. If `status.md` already has a theme mode (a resumed session), confirm it in the same message instead of asking again.
+
+From then on, **"light and dark" anywhere in this skill means "the chosen theme mode(s)"**: palettes, contrast checks, kit board, prototype, screens, states, store screenshots, tokens and golden tests are built only for the chosen mode(s). Changing the mode later is a revision: ask before adding or removing a theme. OS-required icon variants (iOS dark/tinted, Android monochrome) are produced regardless.
+
 Load `ui-ux-pro-max` for style, palette, font pairing and UX rules matched to the app's category and audience; then `emil-design-eng` to sharpen polish and interaction decisions. Reconcile where they disagree and say why.
 
 Decide and justify, against the dossier (audience, pain points, competitors):
@@ -27,8 +32,8 @@ Then present **three theme concepts** for the user to choose from (see below) be
 - **Brand hue:** one confident, ownable primary chosen for the audience and mood — not grey-on-beige by default, not the original app's color, not the category cliché unless it's a convention users rely on (e.g. Wordle green/yellow for tile feedback).
 - **Distribution — derived per app:** decide how colour spreads across backgrounds, surfaces, text, controls, emphasis, illustration and imagery from the brand, category expectations, content, hierarchy and intended emotion. Restrained, neutral, monochromatic, brand-dominant, highly expressive or photo-led are all valid. A ratio such as 60/30/10 may be a starting hypothesis, never a rule or a quality benchmark.
 - **Harmony:** accent and semantic colors (success/warning/error/info, or game states) are picked as a set — analogous or complementary to the brand hue, similar saturation and lightness so nothing looks muddy, neon or out of family.
-- **Contrast:** text ≥ 4.5:1 (≥ 3:1 for large text and UI shapes), measured, in both themes; never rely on color alone (add icons/labels; offer a color-blind palette when color carries meaning).
-- **Dark theme** is designed, not inverted: lifted surfaces, slightly desaturated brand, same hierarchy.
+- **Contrast:** text ≥ 4.5:1 (≥ 3:1 for large text and UI shapes), measured, in every chosen theme; never rely on color alone (add icons/labels; offer a color-blind palette when color carries meaning).
+- **Dark theme** (when chosen) is designed, not inverted: lifted surfaces, slightly desaturated brand, same hierarchy.
 - **Show it:** build a **Palette** board on the Figma `02 · Direction` page — swatches with names, hex, light/dark, contrast ratios, and a strip showing the chosen distribution — and get it approved with the sample.
 
 ### App-aware direction — no default style
@@ -78,13 +83,13 @@ Do not default to: dashboard templates; maximum radius on everything; grids of i
 
 ## Phase 4 — Figma prototype (a small representative set)
 
-**First build and validate the UI Kit (`ui-kit.md`)** — kit board with every component and state in light and dark — then compose the screens only from it.
+**First build and validate the UI Kit (`ui-kit.md`)** — kit board with every component and state in the chosen theme mode(s) — then compose the screens only from it.
 
 ### Pick screens from the dossier
 Choose the **smallest set that validates this app's direction**: identify the essential workflows and the UI Kit components that need proving, then pick screens that cover them — including complex, unusual or high-risk flows when they matter. Splash, onboarding, home or settings appear only if relevant or explicitly required. A simple utility may need two or three screens; a complex product more. Write one line on why each screen was chosen and list important areas intentionally left out of the sample.
 
 ### The sample must establish
-Visual identity, palette (light **and** dark), typography, spacing/layout approach, representative buttons/cards/fields/nav, interaction states, motion direction, responsiveness on the selected platforms. Content must be realistic and grounded in the dossier — no lorem ipsum. If an engagement strategy was approved, include its first-value moment and one progress or return screen. Spend the most effort on the screen that defines the app's main experience (often, not always, home). The navigation must feel integrated, with clear active state and restrained transitions.
+Visual identity, palette (in the chosen theme mode(s)), typography, spacing/layout approach, representative buttons/cards/fields/nav, interaction states, motion direction, responsiveness on the selected platforms. Content must be realistic and grounded in the dossier — no lorem ipsum. If an engagement strategy was approved, include its first-value moment and one progress or return screen. Spend the most effort on the screen that defines the app's main experience (often, not always, home). The navigation must feel integrated, with clear active state and restrained transitions.
 
 ### Design tooling (explicit)
 - **Primary:** Figma MCP — `use_figma` (Plugin API: variables, text styles, components, frames) and `get_screenshot` for every self-review. Build in the real file; never describe frames you didn't create.
@@ -96,8 +101,8 @@ The sample is a **design** in Figma. Do **not** write Flutter or any app code be
 
 Using the Figma MCP (load its `figma-use` skill / `get_figma_skill` first, then `create_new_file` → `create_session` → `use_figma`):
 - Pages **"App icon"** and **"Graphics"** are built in Phase 6 (key graphic pieces may already appear in the prototype) — see `visual-quality.md`.
-- Page **"Foundations"**: color variables (light + dark modes), text styles, spacing/radius variables, and the components this app's sample needs (from the UI Kit).
-- Page **"Sample"**: one phone frame per screen at the target platform's size (Android 412×917, iOS 393×852), built from those components with Auto Layout and realistic content. **Deliver every sample screen in both light and dark mode** (same frames, Dark variable mode) so the user approves both themes at Gate 1.
+- Page **"Foundations"**: color variables (a mode per chosen theme), text styles, spacing/radius variables, and the components this app's sample needs (from the UI Kit).
+- Page **"Sample"**: one phone frame per screen at the target platform's size (Android 412×917, iOS 393×852), built from those components with Auto Layout and realistic content. **Deliver every sample screen in each chosen theme mode** (with both: same frames, Dark variable mode) so the user approves every theme the app will ship at Gate 1.
 - Motion direction as short annotation notes beside the frames (and a simple prototype link between frames if practical).
 - Check every frame with `get_screenshot` and fix overlaps/clipping before showing the user.
 
@@ -120,7 +125,7 @@ Information architecture; navigation hierarchy (primary, secondary, nested); rou
 
 ### `design-system.md`
 **Tokens** — all screens use these, no ad-hoc values:
-- Color roles: primary, secondary, accent, background, surface levels, text primary/secondary, border/divider, success/warning/error/info, disabled, selected, overlay/scrim — light and dark where appropriate. Check contrast (WCAG AA: 4.5:1 body, 3:1 large text and UI).
+- Color roles: primary, secondary, accent, background, surface levels, text primary/secondary, border/divider, success/warning/error/info, disabled, selected, overlay/scrim — for each chosen theme mode. Check contrast (WCAG AA: 4.5:1 body, 3:1 large text and UI).
 - Typography: named styles (display, headline, title, body, label, button, caption…) with family, size, weight, line height, letter spacing. Must scale with system text size.
 - Spacing & layout: spacing scale (e.g. 4-based), screen padding, gaps, grid, safe areas, breakpoints (compact < 600, medium 600–840, expanded > 840).
 - Shape & elevation: radii, borders, shadows, surface hierarchy.

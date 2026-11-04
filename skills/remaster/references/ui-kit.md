@@ -5,7 +5,7 @@ No screen is designed or coded until a complete, original UI Kit exists and has 
 ## 1. Build the kit (Figma `03 · Foundations` + `04 · Components` pages, exported to `design-tokens.json`)
 | Area | Must define |
 |---|---|
-| Colours | primary, secondary, accent, background, surface levels, text (primary/secondary), border, success, warning, error, disabled, scrim — light **and** dark |
+| Colours | primary, secondary, accent, background, surface levels, text (primary/secondary), border, success, warning, error, disabled, scrim — for each chosen theme mode |
 | Typography | families, sizes, weights, line heights, letter spacing; styles for display, heading, subtitle, body, label, caption, button |
 | Spacing & layout | spacing scale, screen padding, gaps, grid, safe areas, breakpoints (phone / tablet) |
 | Shape & elevation | radii, borders, shadows, surface hierarchy |
@@ -18,7 +18,7 @@ No screen is designed or coded until a complete, original UI Kit exists and has 
 Everything is a token or a component; screens never carry one-off values.
 
 ## 2. Validate the kit before any screen
-- Build a **kit board** (all components × all states, light + dark) and screenshot it.
+- Build a **kit board** (all components × all states, in each chosen theme mode) and screenshot it.
 - Check: contrast measured, every state present, components look like one family, nothing on the do-not-copy list, modern-UI rules and colour check pass.
 - For an **existing app**: list its UI weaknesses first (hierarchy, typography, components, spacing, navigation, iconography) and show how the kit fixes each.
 

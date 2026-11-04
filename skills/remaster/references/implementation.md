@@ -34,7 +34,7 @@ Before coding, check that the `ponytail:ponytail` skill is installed and load it
 ## Phase 10 — Visual & technical audit (scripted; repeat until acceptance criteria pass)
 Claude Code can view images (Read a PNG) and the Figma MCP exports frames, so the visual check is real — but script it so it's repeatable:
 1. **Static:** `flutter analyze` (zero issues) and `dart format --set-exit-if-changed .`.
-2. **Tests:** `flutter test` (unit + widget) and golden tests (`matchesGoldenFile`) for primitives and key screens in light/dark and small/large sizes; `flutter test integration_test` (or Patrol / Maestro flows) for critical journeys.
+2. **Tests:** `flutter test` (unit + widget) and golden tests (`matchesGoldenFile`) for primitives and key screens in each chosen theme and small/large sizes; `flutter test integration_test` (or Patrol / Maestro flows) for critical journeys.
 3. **Screenshots:** drive each screen/state on an emulator per target platform (integration test or Maestro flow) and capture (`adb exec-out screencap -p > shots/<screen>.png`, or the iOS simulator tool); export the matching Figma frames with `get_screenshot` into `figma/<screen>.png`.
 4. **Diff:** compare each pair with a small script (ImageMagick `compare -metric AE -fuzz 5%` or a pixel-diff script) and also open both images to judge spacing, type, color and graphics; list every discrepancy, fix, re-run.
 5. **Performance & accessibility:** profile mode (no jank on key transitions), startup time, asset size; TalkBack/VoiceOver labels, contrast, touch targets, text scaling, reduced motion; platform behavior (back gesture, system bars, haptics).

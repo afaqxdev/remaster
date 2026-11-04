@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.6.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.7.0-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -26,7 +26,7 @@
 **Remaster** is an agent skill for Claude Code. Name any app on Google Play or the App Store and it works like a **product designer first and a Flutter developer second**:
 
 - **Researches** the app, its reviews and its competitors.
-- **Designs** a modern, original redesign in **Figma**: light and dark, every screen and state, app icon, and animated key moments.
+- **Designs** a modern, original redesign in **Figma**: light, dark or both (you choose), every screen and state, app icon, and animated key moments.
 - **Stops for your approval** at two gates.
 - **Builds** the approved design in **Flutter** and audits it against Figma.
 
@@ -38,7 +38,7 @@ It takes the *idea* from the original app, never its design.
 |---|---|
 | "Make an app like X" → a generic template or a near-copy | Research → a written list of needs → an **original** design on a blank canvas |
 | Screens invented from screenshots | Feature list from store data, reviews, competitors and (optionally) your APK — every claim labeled *verified / inferred / assumption* |
-| Code starts before anyone agreed on the look | **Gate 1**: you approve a light + dark Figma prototype. **Gate 2**: you say yes before any code. |
+| Code starts before anyone agreed on the look | **Gate 1**: you approve a Figma prototype in the theme mode you chose. **Gate 2**: you say yes before any code. |
 | One template look for every app | An **app-aware** design system derived from each product's purpose, audience and brand — plus a colour-composition check and a design review on every screen |
 | "Add some animation" | Key moments built as **Figma Motion timelines** whose springs map 1:1 to Flutter |
 | "Looks done" | Scripted audit: analysis, golden tests, emulator screenshots compared with Figma |
@@ -53,7 +53,7 @@ It takes the *idea* from the original app, never its design.
 | **1–2 · Research** | Store listing, review themes, 2–4 competitors, missing features, services & cost (free alternatives on a 0 budget) | `app-dossier.md` + do-not-copy list, also written on the Figma **01 · Research** page |
 | **2b · Engagement** | Reasons users return or leave, core loop, chosen mechanics (progress, rewards, discovery, optional streaks, notifications), ethics checklist, measurement plan — **you approve before any retention UI** | `engagement-retention.md` |
 | **3 · Direction** | Brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
-| **4 · Prototype** | 3 app-specific theme concepts → your pick → UI Kit → a small representative screen set in light **and** dark | Figma file |
+| **4 · Prototype** | 3 app-specific theme concepts → your pick → UI Kit → a small representative screen set in the theme you chose: light, dark or both | Figma file |
 | **⛔ Gate 1** | You approve style, colours, type, layout, navigation, motion | — |
 | **5 · Full design** | Every screen and state (loading, empty, error, offline…), responsive, accessible | `design-system.md`, `screen-specifications.md`, `ux-flows.md`, `design-tokens.json` |
 | **6 · Icon & graphics** | 3 app-icon concepts → final + Android/iOS exports, custom icons, illustrations | Figma `09 · App icon` & `10 · Graphics` pages |
@@ -83,7 +83,7 @@ Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a 
 | `/remaster` | The whole workflow, with both approval gates |
 | `/remaster-research` | Discovery + research → `app-dossier.md` |
 | `/remaster-engagement` | Why users return or leave → core loop → the smallest set of ethical retention mechanics + measurement plan → `engagement-retention.md` |
-| `/remaster-sample` | 3 theme concepts → UI Kit → representative Figma screens (light & dark) → Gate 1 |
+| `/remaster-sample` | 3 theme concepts → UI Kit → representative Figma screens (asks: light, dark or both) → Gate 1 |
 | `/remaster-motion` | Key moments as Figma Motion timelines → `motion-system.md` |
 | `/remaster-build` | Flutter build 9a → 9d (only after Gate 2) |
 | `/remaster-audit` | Scripted visual + technical audit |

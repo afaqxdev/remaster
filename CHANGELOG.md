@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.0
+- The design phase starts by asking **"Light theme, dark theme, or both?"** (with a recommendation for the app). The answer is saved in `status.md`, `design-direction.md` and on `00 · Cover`, and every later step (palette, kit, prototype, screens, store screenshots, tokens, golden tests) is built only for the chosen mode(s). OS-required icon variants are still produced.
+
 ## 1.6.0
 - One Figma file structure for every project (`references/figma-structure.md`): `00 · Cover`, `01 · Research`, `02 · Direction`, `03 · Foundations`, `04 · Components`, `05 · Flows`, `06 · Prototype`, `07 · Screens`, `08 · States`, `09 · App icon`, `10 · Graphics`, `11 · Motion`, `12 · Store assets`, `13 · Handoff`, `— Archive`; frame naming `<feature>/<screen>/<state>/<theme>`; Draft → In review → Approved badges. All guides use these page names.
 

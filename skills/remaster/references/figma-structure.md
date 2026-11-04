@@ -6,14 +6,14 @@ File name: `<App> — Remaster`. Create it in Step 0 (or as soon as Figma is con
 
 | Page | Phase | Contents |
 |---|---|---|
-| `00 · Cover` | 0 | App name, platform, budget, current phase, gate status (Gate 1 / Gate 2 with dates), links to `status.md` artifacts, page index, status legend |
+| `00 · Cover` | 0 | App name, platform, budget, theme mode, current phase, gate status (Gate 1 / Gate 2 with dates), links to `status.md` artifacts, page index, status legend |
 | `01 · Research` | 1–2, 2b | Text boards: Overview, Reviews, Competitors, Pain points & opportunities, Features & screens, Services & cost, Do-not-copy, Engagement, Later research (`research.md` → Research boards in Figma) |
 | `02 · Direction` | 3–4 | Three theme concepts side by side, the chosen concept, Palette board (swatches, contrast, colour distribution), type pairing, shape and icon direction, `Approved` board with date |
-| `03 · Foundations` | 4 | Variables (colour light/dark modes, spacing, radius, elevation, motion durations), text styles, grids and breakpoints, effect styles |
+| `03 · Foundations` | 4 | Variables (colour modes for the chosen theme(s), spacing, radius, elevation, motion durations), text styles, grids and breakpoints, effect styles |
 | `04 · Components` | 4–5 | UI Kit: every component with variants and all states, icon set, engagement components; the validation board (`ui-kit.md` §2) |
 | `05 · Flows` | 4–5 | Information architecture, navigation map, user journeys, route table, engagement loop journeys |
-| `06 · Prototype` | 4 → Gate 1 | Representative screen set in light and dark, wired as a clickable prototype; the version the user approved at Gate 1 |
-| `07 · Screens` | 5 | Every screen, one **Section per feature**, light and dark, per platform and size class where required |
+| `06 · Prototype` | 4 → Gate 1 | Representative screen set in the chosen theme mode(s), wired as a clickable prototype; the version the user approved at Gate 1 |
+| `07 · Screens` | 5 | Every screen, one **Section per feature**, in the chosen theme mode(s), per platform and size class where required |
 | `08 · States` | 5 | Loading, empty, error, offline, permission, success, and engagement states (progress, reward, completion, comeback, notification settings) |
 | `09 · App icon` | 6 | Three concepts → final, small-size tests, Android adaptive/monochrome and iOS light/dark/tinted export frames |
 | `10 · Graphics` | 6 | Custom icons, illustrations, splash and onboarding visuals, empty-state art |
@@ -33,6 +33,6 @@ File name: `<App> — Remaster`. Create it in Step 0 (or as soon as Figma is con
 
 ## Rules
 - Screens use only `03 · Foundations` variables and `04 · Components` instances — no detached instances or one-off values.
-- Light and dark sit side by side (same frame name, different `<theme>`), or as variable modes on the same frame.
+- With both themes, light and dark sit side by side (same frame name, different `<theme>`), or as variable modes on the same frame.
 - Nothing from the original app (screenshots, icons, colour swatches) appears anywhere in the file.
 - If Figma isn't connected, write `figma-spec.md` with this exact page list, clearly labeled as a spec — no invented URL.

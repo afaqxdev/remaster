@@ -12,7 +12,7 @@ Print this reference and stop:
 | `/remaster` | Whole workflow with both approval gates |
 | `/remaster-research` | Discovery + research → `app-dossier.md` |
 | `/remaster-engagement` | Core loop, ethical retention mechanics, notifications, measurement plan → `engagement-retention.md` → approval |
-| `/remaster-sample` | 3 theme concepts → UI Kit → representative Figma screens (light & dark) → Gate 1 |
+| `/remaster-sample` | 3 theme concepts → UI Kit → representative Figma screens (asks: light, dark or both) → Gate 1 |
 | `/remaster-motion` | Key moments as Figma Motion timelines → `motion-system.md` |
 | `/remaster-build` | Flutter build 9a–9d (after Gate 2) |
 | `/remaster-audit` | Scripted visual + technical audit |

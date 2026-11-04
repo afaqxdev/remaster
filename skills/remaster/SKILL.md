@@ -18,16 +18,16 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 5. **Ask, don't invent.** When purpose, audience, business logic, navigation or monetization is unclear and it changes the design, ask one concise question. Don't ask what you can discover.
 6. **No silent omissions.** Every feature in the dossier ends up with a screen, a flow, or a written reason why it needs none.
 7. **Modern, new components.** Use the modern-UI vocabulary as options for *this* app (never a fixed house style), avoid every quality red flag, and run the self-review loop (screenshot → check → fix) in `references/design.md` before showing anything.
-8. **Attractive, proper color.** A confident brand hue, deliberate accent, semantic colors tuned to the palette, measured contrast, designed light and dark themes — see the color composition check in `references/design.md`.
+8. **Attractive, proper color.** A confident brand hue, deliberate accent, semantic colors tuned to the palette, measured contrast, designed themes in the mode the user chose (light, dark or both — asked when the design phase starts) — see the color composition check in `references/design.md`.
 9. **Premium quality bar, including graphics.** Modern graphics, custom icons, a distinctive app icon and purposeful motion are **required deliverables**, not extras. Follow `references/visual-quality.md` and answer its 5-question professional review for every screen.
 10. **No unnecessary rewrites.** In an existing Flutter project, preserve working business logic, dependencies, architecture and configuration unless a change is justified and approved. Read the project's own rules (CLAUDE.md, README, lint config, conventions) before changing anything.
-11. **UI Kit first, never a reskin.** Before any screen is designed or coded, build and validate a complete original UI Kit (tokens, components with all states, icons, motion, light/dark, responsive rules) per `references/ui-kit.md`, apply it to every screen, and prove each screen changed beyond colours.
+11. **UI Kit first, never a reskin.** Before any screen is designed or coded, build and validate a complete original UI Kit (tokens, components with all states, icons, motion, the chosen theme mode(s), responsive rules) per `references/ui-kit.md`, apply it to every screen, and prove each screen changed beyond colours.
 12. **App-aware, never a template.** Understand the product first, research when it changes a decision, then derive the visual language from this app's purpose, audience, features and brand. Never carry one project's style, layouts, palette or onboarding structure into another; design every screen — especially onboarding — for its own purpose (`references/design.md` → App-aware direction).
 13. **Ethical engagement.** Design for voluntary return, never compulsive use: no deceptive countdowns, fake scarcity or social proof, punishing streaks, artificial waits or hard-to-leave flows; streaks and reminders stay optional. Add retention mechanics only after the engagement strategy is approved (`references/engagement.md`).
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.6.0**
+Installed version: **1.7.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -80,10 +80,10 @@ Read each reference file when you reach its phase — not before.
 |---|---|---|
 | 1–2. Research & app dossier (store, reviews, competitors, flows; binary if supplied) | [references/research.md](references/research.md) | `app-dossier.md` — feature inventory, user journeys, pain points, competitor notes, do-not-copy list |
 | 2b. Engagement, retention & habit design (loop, smallest set of mechanics, retention UX, ethics, measurement) → **user approval** | [references/engagement.md](references/engagement.md) | `engagement-retention.md` |
-| 3. Visual direction & design skills | [references/design.md](references/design.md), [references/visual-quality.md](references/visual-quality.md) | `design-direction.md` — colors, type, spacing, shapes, icon style, illustration style, motion principles, light/dark |
-| 4. **UI Kit, then Figma prototype** (3 theme concepts → user pick → validated kit board → smallest representative screen set in light + dark, no code) | [references/design.md](references/design.md) | Figma Foundations + prototype screens, `sample-design.md`, draft `build-prompt.md` |
+| 3. Visual direction & design skills (asks first: **light, dark or both?**) | [references/design.md](references/design.md), [references/visual-quality.md](references/visual-quality.md) | `design-direction.md` — colors, type, spacing, shapes, icon style, illustration style, motion principles, light/dark |
+| 4. **UI Kit, then Figma prototype** (3 theme concepts → user pick → validated kit board → smallest representative screen set in the chosen theme mode(s), no code) | [references/design.md](references/design.md) | Figma Foundations + prototype screens, `sample-design.md`, draft `build-prompt.md` |
 | **GATE 1** | — | User approves style, colors, type, layout, navigation, graphics, motion direction |
-| 5. Complete Figma design (every screen & state, responsive, dark mode, a11y) | [references/design.md](references/design.md) | `design-system.md`, `screen-specifications.md`, `ux-flows.md` |
+| 5. Complete Figma design (every screen & state, responsive, chosen theme mode(s), a11y) | [references/design.md](references/design.md) | `design-system.md`, `screen-specifications.md`, `ux-flows.md` |
 | 6. Graphics & app icon (3 icon concepts → final + exports; custom icons, illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma `09 · App icon` and `10 · Graphics` pages, export-ready assets |
 | 7. Motion system + **key-moment prototypes in Figma** (success/correct action, level or task complete, error, splash, onboarding) | [references/motion-flutter.md](references/motion-flutter.md) | `motion-system.md`, Figma `11 · Motion` page |
 | 8. Development spec — **architecture & data contract** (folders, state management, GoRouter routes, models, repositories, mock data layer) + completeness audit | [references/build-prompt.md](references/build-prompt.md), [references/audit.md](references/audit.md) | `build-prompt.md`, `completeness-checklist.md` |
@@ -100,7 +100,7 @@ Present the core loop, the chosen mechanics with their expected user benefit, an
 
 ## Gate 1 (end of Phase 4)
 
-Present the prototype (Figma link + light and dark screenshots of every screen), then ask the user to approve or revise: visual style, colors (both themes), typography, layout, navigation, graphics and animation direction. Revise and re-present as often as needed. Record the approved decisions at the top of `design-direction.md` under `## Approved` with the date. Phase 5+ builds on the approved direction, never starts over.
+Present the prototype (Figma link + screenshots of every screen in each chosen theme), then ask the user to approve or revise: visual style, colors (each chosen theme), typography, layout, navigation, graphics and animation direction. Revise and re-present as often as needed. Record the approved decisions at the top of `design-direction.md` under `## Approved` with the date. Phase 5+ builds on the approved direction, never starts over.
 
 ## Gate 2 (end of Phase 8)
 

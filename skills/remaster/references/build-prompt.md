@@ -33,7 +33,7 @@ Purpose, audience, target platform(s): <Android | iOS | Both>. Verified features
 - Folder structure: lib/{app, theme, widgets, features/<feature>/{data,ui}, routing, l10n}.
 
 ## 3. Design tokens
-Paste final tokens: colors (light/dark), text styles, spacing, radii, elevation, motion.
+Paste final tokens: colors (per chosen theme mode), text styles, spacing, radii, elevation, motion.
 Implement in theme/tokens.dart + ThemeData + ThemeExtension. No hardcoded values in screens.
 
 ## 4. Components
