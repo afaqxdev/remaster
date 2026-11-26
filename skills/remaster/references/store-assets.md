@@ -15,6 +15,8 @@ Don't ask what `app-dossier.md`, `design-direction.md` or the UI Kit already ans
 ## 2. Narrative — derived from this app
 - **Count:** decide from platform limits (Play 2–8 per device type, App Store up to 10), how many genuinely strong messages the app has, its complexity and the audience. Fewer strong frames beat padded ones.
 - **Opening frame:** the app's primary value, shown on the screen that proves it (never login or a generic onboarding screen) — most visitors never swipe past the first two or three.
+- **Cover the whole app:** together the screenshots tour the app's main features — frame 1 the primary feature, then the next most important features in order, so a visitor who swipes through sees everything that matters. Before designing, write a **coverage table**: frame · feature · screen shown · headline. Every main feature from the dossier appears in a frame, or has a written reason it doesn't (e.g. a settings-only feature).
+- **Real screens, not fragments:** every screenshot shows at least one complete, real designed screen of the app (in a device frame or full-bleed). Never a single isolated component, an empty layout, or the same screen repeated with new text. Extra component call-outs may sit beside the screen to highlight a detail — never replace it.
 - **Sequence:** order the remaining frames by the strongest product-specific messages and the real user journey (from `app-dossier.md`: core jobs, differentiators, fixed pain points). Don't force fixed categories (value, core action, differentiator, reward, social, trust) into every set.
 - Research competitor listings and category conventions when it would change the narrative — to stand apart, never to copy.
 
@@ -50,12 +52,12 @@ Constraints that always apply:
 - Build every size as its own frame; never stretch an export to another ratio.
 
 ## 6. Feature graphic (1024 × 500)
-Brand-led, not a screenshot collage: app mark + 2–5-word tagline + one hero UI fragment or illustration from the kit. Text and logo inside the centre ~80%; keep the exact centre clear when a promo video is attached (play button). Readable at 50% size; same palette and motif as the icon and screenshots.
+**The most attractive asset of the set — more striking than any screenshot.** Brand-led, not a screenshot collage: the **app icon** (the final icon from `09 · App icon`, at a clearly visible size) + the app name + a 2–5-word tagline + one bold hero visual (a key screen, the signature moment or an illustration from the kit), with the brand's strongest colour and composition. Design 2–3 versions and pick the strongest with the user. Text and logo inside the centre ~80%; keep the exact centre clear when a promo video is attached (play button). Readable at 50% size; same palette and motif as the icon and screenshots.
 
 ## 7. Workflow
 Brief → narrative → 1–3 directions (frames 1–2) → user choice → full set → self-review → user review → export all sizes and locales.
 - Figma page **`12 · Store assets`**: frames named `play/phone/01-value`, `appstore/iphone69/01-value`, `play/feature-graphic`; captions as kit text styles; backgrounds/motif as components.
-- Self-review each frame: thumbnail test (~200 px wide), contrast, copy lengths, policy list, story order, consistency with icon and splash, safe area.
+- Self-review each frame: coverage table complete (every main feature shown, real screens in every frame), feature graphic includes the app icon and outshines the screenshots, thumbnail test (~200 px wide), contrast, copy lengths, policy list, story order, consistency with icon and splash, safe area.
 
 ## 8. Export & hand-off
 Export at exact pixel sizes, flattened (**no alpha**), PNG or JPEG, to `redesign/<app-slug>/store-assets/{play,appstore}/<locale>/`. Write `store-assets.md` (chosen style, frame order, captions per locale, asset sources/licenses, specs used, items to re-check in the console) and suggest A/B tests (Play store listing experiments, App Store product page optimization).

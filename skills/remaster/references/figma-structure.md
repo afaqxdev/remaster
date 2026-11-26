@@ -7,19 +7,21 @@ File name: `<App> — Remaster`. Create it in Step 0 (or as soon as Figma is con
 | Page | Phase | Contents |
 |---|---|---|
 | `00 · Cover` | 0 | App name, description, platform, budget, theme mode, team, version, current phase, gate status (Gate 1 / Gate 2 with dates), links to `status.md` artifacts, page index, status legend |
-| `01 · Research` | 1–2, 2b | Text boards: Overview, Personas, Reviews, Competitors, Pain points & opportunities, Features & screens, Services & cost, Do-not-copy, Engagement, UX decisions (each linked to its evidence), Later research (`research.md` → Research boards in Figma) |
-| `02 · Direction` | 3–4 | Three theme concepts side by side, one Section each with its own components, layout and sample screen (nothing shared) plus the distinctness table, the chosen concept, Palette board (swatches, contrast, colour distribution, and a written reason for every colour — why this hue, the research it answers, alternatives rejected), type pairing, shape and icon direction, `Approved` board with date |
+| `01 · Research` | 1–2, 2b | Text boards: Overview, Personas, Navigation research, Typography research, Onboarding research (each with Flutter feasibility), Domain (people's states, journey and stress points, real-world material, trust and rules, clichés to avoid), Reviews, Competitors, Pain points & opportunities, Features & screens, Services & cost, Do-not-copy, Engagement, UX decisions (each linked to its evidence), Later research (`research.md` → Research boards in Figma) |
+| `02 · Direction` | 3–4 | Design principles; three theme concepts side by side, each with its concept seed, domain mood board and Why column, one Section each with its own components, layout and sample screen (nothing shared) plus the distinctness table, the chosen concept, Palette board (swatches, contrast, colour distribution, and a written reason for every colour — why this hue, the research it answers, alternatives rejected), Type rationale (why each font, candidates rejected, languages, licence) and specimen, shape and icon direction, `Approved` board with date |
 | `03 · Foundations` | 4 | Variables (colour modes for the chosen theme(s), spacing, radius, elevation, motion durations), text styles, grids and breakpoints, effect styles |
 | `04 · Components` | 4–5 | UI Kit: every component with variants and all states, icon set, engagement components; the validation board (`ui-kit.md` §2) |
 | `05 · Flows` | 4–5 | Information architecture, navigation map, task flows and screen relationships, user journeys, route table, engagement loop journeys; low-fidelity wireframes for any non-obvious layout, validated before visual polish |
 | `06 · Prototype` | 4 → Gate 1 | Representative screen set in the chosen theme mode(s), wired as a clickable prototype; the version the user approved at Gate 1 |
 | `07 · Screens` | 5 | Every screen, one **Section per feature**, in the chosen theme mode(s), per platform and size class where required |
 | `08 · States` | 5 | Edge cases: loading, empty, error, offline, permission, success, and engagement states (progress, reward, completion, comeback, notification settings). Accessibility: contrast annotations, focus order, screen-reader labels, large-text (200%) and small/large-screen variants |
-| `09 · App icon` | 6 | Three concepts → final, small-size tests, Android adaptive/monochrome and iOS light/dark/tinted export frames |
+| `09 · App icon` | 6 | Icon research summary (search results, clichés, visual gap), three illustrated concepts each showing the app's idea, the search-grid test boards → final, small-size tests, Android adaptive/monochrome and iOS light/dark/tinted export frames |
 | `10 · Graphics` | 6 | Custom icons, illustrations, splash and onboarding visuals, empty-state art |
 | `11 · Motion` | 7 | One Figma Motion timeline (or Smart Animate fallback) per key moment, with spring values and reduced-motion notes |
 | `12 · Store assets` | after Gate 1 | Play and App Store screenshots per device and locale, feature graphic |
 | `13 · Handoff` | 8 | Spec notes per screen, redlines where needed, export list, Figma-to-Flutter mapping, open questions |
+| `14 · Validation` | before Gate 1, 5 | Usability test plan, tasks, test kit, findings with severity and fixes (or the labeled expert review); accessibility audit results; device-matrix screenshots |
+| `15 · Design QA` | 10 | Flutter screenshots beside the Figma frames per screen and state, every difference listed with fix status, final sign-off |
 | `— Archive` | any | Superseded iterations, never deleted, clearly marked as old |
 
 ## Population rules (mandatory)
@@ -42,7 +44,7 @@ What each kind of page must contain:
 
 Every board: clear hierarchy and section headings, consistent spacing and alignment, readable type, no wasted empty space, Auto Layout and components where they fit, meaningful frame and layer names, easy to navigate.
 
-**Order — progressive, never all at once.** Don't create all 14 pages up front. Research: `00`, `01` · Direction: `02` · UI Kit: `03`, `04` · Design: `05`–`08` as applicable · Graphics: `09`, `10` · Motion: `11` · Store assets: `12` · Handoff: `13` · Archive: previous approved versions. A page that doesn't exist yet is fine; an empty page presented as progress is not.
+**Order — progressive, never all at once.** Don't create all 16 pages up front. Research: `00`, `01` · Direction: `02` · UI Kit: `03`, `04` · Design: `05`–`08` as applicable · Graphics: `09`, `10` · Motion: `11` · Store assets: `12` · Handoff: `13` · Validation: `14` · Design QA: `15` · Archive: previous approved versions. A page that doesn't exist yet is fine; an empty page presented as progress is not.
 
 **Never fake completion.** If a deliverable can't be produced, mark it **BLOCKED** with the reason (e.g. no Figma edit access, no Motion on the plan) — never skip it silently and never mark it done.
 

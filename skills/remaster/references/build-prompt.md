@@ -53,19 +53,22 @@ Purpose, audience, target platform(s): <Android | iOS | Both>. Verified features
 
 ## 3. Design tokens
 Paste final tokens: colors (per chosen theme mode), text styles, spacing, radii, elevation, motion.
+Fonts: the approved families with their purpose, source and licence, loaded via bundled assets or `google_fonts` (bundled for release).
 Implement in theme/tokens.dart + ThemeData + ThemeExtension. No hardcoded values in screens.
 
 ## 4. Components
 List each reusable widget, its variants, states and tokens.
+Icons: the icon package and version from the approved design (e.g. `iconsax`, `phosphor_flutter`), its style and size — the same icons as Figma, no substitutes.
 
 ## 5. Navigation & routes
+The approved navigation pattern and the Flutter approach chosen in `signature-elements.md` §1 (widget or vetted package, indicator motion, states).
 Route table: name | path | params | transition | back behavior | state preservation. Deep links.
 
 ## 6. Screens (MVP order)
 For each: purpose, layout, components, copy, actions, validation, all states, responsive, a11y, motion.
 
 ## 7. Motion
-Transition rules per route, splash, onboarding, nav, micro-interactions, reduced motion.
+Landing screens first: splash → onboarding → home as approved in Figma, with the Flutter techniques from `signature-elements.md` §3. Then transition rules per route, splash, onboarding, nav, micro-interactions, reduced motion.
 
 ## 8. Data & backend boundaries
 Repositories/interfaces per feature; which are real (with known endpoints) vs approved placeholders.

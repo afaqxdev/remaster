@@ -47,7 +47,7 @@ Group recurring feedback into themes: navigation & usability, visual design & re
 
 ### Competitor analysis (required)
 Use the `competitive-teardown` skill when installed (feature matrix, review synthesis); keep its output as text in the dossier. Use `ux-researcher-designer` to turn review themes into 1–2 personas and the key user journeys.
-Pick 2–4 direct competitors from the same store category. For each, record as **text**: core features, monetization, rating and the top recurring complaints and praises from their reviews, and features users ask for that nobody offers. Summarize: market expectations (table stakes), common complaints across the category, and **missing features / opportunities** for this redesign. Use competitors to understand the market — never copy their design either.
+Pick **5–10 direct competitors** from the same store category (plus 1–2 strong apps outside it that solve a similar job). For each, record as **text**: core features, monetization and pricing, rating, onboarding experience (steps, what's asked, time to first value), main user journeys, navigation structure, visual patterns and their weaknesses, the top recurring complaints and praises from their reviews, most-requested features, and common UX frustrations. Summarize: market expectations (table stakes), common complaints across the category, and **missing features / opportunities** for this redesign. Use competitors to understand the market — never copy their design either.
 
 ## Phase 2 — Feature & screen extraction
 
@@ -88,7 +88,7 @@ Budget: <0 (free only) | ~<amount>/month>   (user's choice, Step 0)
 ## Do-not-copy list — the original's colors, fonts, component styles and layout patterns, written as text, so the redesign can avoid them
 ## Ratings & reviews   — themes with frequency + severity
 ## User pain points
-## Competitors          — 2–4 competitors: features, monetization, complaints, praises (text only)
+## Competitors          — 5–10 competitors (teardown table: onboarding, journeys, navigation, pricing, visual weaknesses): features, monetization, complaints, praises (text only)
 ## Missing features     — what users ask for that this app and competitors lack
 ## Redesign opportunities  — your recommendations, linked to pain points and missing features
 ## Feature inventory   — table: feature | evidence | label | screen(s)
@@ -112,7 +112,7 @@ Write the research into the Figma file as clear, readable text boards — one fr
 |---|---|
 | Overview | app, platform, budget, audience, value proposition, store facts |
 | Reviews | top praise and complaint themes with frequency + severity, short paraphrased quotes |
-| Competitors | 2–4 competitors as text cards: features, monetization, complaints, praises; market table stakes and gaps |
+| Competitors | 5–10 competitors as a teardown table (onboarding, journeys, navigation, pricing, visual weaknesses, review themes) plus an Opportunities list — gaps no competitor addresses: features, monetization, complaints, praises; market table stakes and gaps |
 | Pain points & opportunities | pain points linked to redesign opportunities and missing features |
 | Features & screens | feature inventory and screen inventory tables, navigation map, critical journeys |
 | Services & cost | need → chosen provider → cost/free-tier limits → checked-on date |
