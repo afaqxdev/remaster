@@ -27,7 +27,7 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.14.0**
+Installed version: **1.14.1**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -65,7 +65,7 @@ Before using a skill, check it is installed and read its instructions once; if i
 | 8 Dev spec | flutter.dev / pub.dev docs only for package choices | design skills (decisions are already in the artifacts) |
 | 9–10 Code & audit | `ponytail:ponytail` (coding), `ponytail:ponytail-review` (per change), `ponytail:ponytail-audit` (existing repo); `code-reviewer` (Dart/Flutter quality report, Phase 10); `figma-implement-motion` + `get_motion_context` for 9d animations (translate with `motion-research.md`); Flutter docs, `flutter` CLI | design skills — read the approved Figma and artifacts instead |
 
-Alternatives when a first choice is unavailable: `design-system`, `typeui-fundamentals`, `design-skills:design-elevation` (direction); `apple-design`, `review-animations` (motion); `break-ui` (stress tests); jadx/apktool (binaries); a clearly labeled Figma-ready spec if Figma isn't authorized. Never claim a skill was used if it wasn't loaded. Don't add overlapping skills: `karpathy-coder` duplicates Ponytail, `a11y-audit` targets web frameworks (use `design:accessibility-review` for Figma), `epic-design` is for websites.
+Alternatives when a first choice is unavailable: `design-system`, `typeui-fundamentals`, `design-skills:design-elevation` (direction); `apple-design`, `review-animations` (motion); `break-ui` (stress tests); [Craft Anything](https://github.com/storytold/craft-anything) (`craft-anything-cli`, Deep mode, analysis only) or jadx/apktool (binaries); a clearly labeled Figma-ready spec if Figma isn't authorized. Never claim a skill was used if it wasn't loaded. Don't add overlapping skills: `karpathy-coder` duplicates Ponytail, `a11y-audit` targets web frameworks (use `design:accessibility-review` for Figma), `epic-design` is for websites.
 
 Record the tools and sources that materially shaped the result in a `## Sources & tools` section of `app-dossier.md`.
 

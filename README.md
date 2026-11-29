@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.14.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.14.1-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -133,7 +133,7 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 | [ponytail](https://github.com/DietrichGebert/ponytail) | 9–10 | Recommended |
 | [claude-skills](https://github.com/alirezarezvani/claude-skills): `competitive-teardown`, `ux-researcher-designer`, `ui-design-system`, `apple-hig-expert`, `code-reviewer` | 1–5, 10 | Optional |
 | Anthropic `design` plugin: `design-critique`, `accessibility-review` | 5 | Optional |
-| A binary-analysis skill (e.g. `reverse-engineer-anything`) or jadx/apktool | 1–2, only with your APK | Optional |
+| A binary-analysis skill (e.g. `reverse-engineer-anything`), [Craft Anything](https://github.com/storytold/craft-anything) (analysis only) or jadx/apktool | 1–2, only with your APK | Optional |
 
 ## Rules it never breaks
 

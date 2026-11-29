@@ -52,7 +52,19 @@ Pick **5–10 direct competitors** from the same store category (plus 1–2 stro
 ## Phase 2 — Feature & screen extraction
 
 ### With an APK
-Load `reverse-engineer-anything` and follow it. Key evidence: `AndroidManifest.xml` (activities = screens, permissions, deep links, intent filters), `res/layout` and `res/navigation` (screens, nav graph), `res/values/strings.xml` (all UI copy → features and states), assets, bundled SDKs (Firebase, RevenueCat, Stripe, analytics, ads), discoverable API base URLs and models. Note if the app is itself Flutter (`libapp.so`, `flutter_assets/`) or React Native (`index.android.bundle`) — strings and assets are still useful.
+Load `reverse-engineer-anything` and follow it. If it isn't installed and the user has [Craft Anything](https://github.com/storytold/craft-anything) (`craft-anything-cli doctor` succeeds), use its inspection tools instead — **for analysis only**: never use its build step to recreate the original's screens or design, which would break the no-copy rule. Same output either way: a text inventory, never visuals. Key evidence: `AndroidManifest.xml` (activities = screens, permissions, deep links, intent filters), `res/layout` and `res/navigation` (screens, nav graph), `res/values/strings.xml` (all UI copy → features and states), assets, bundled SDKs (Firebase, RevenueCat, Stripe, analytics, ads), discoverable API base URLs and models. Note if the app is itself Flutter (`libapp.so`, `flutter_assets/`) or React Native (`index.android.bundle`) — strings and assets are still useful.
+
+### Evidence-first method for any binary (adapted from the [Craft Anything](https://github.com/storytold/craft-anything) skill, MIT / Apache-2.0)
+Works with whatever tools are available (`reverse-engineer-anything`, jadx, apktool, Craft Anything):
+- **Keep notes in `redesign/<app-slug>/binary-notes.md`:** a brief (the question, constraints such as "don't run the app", what a finished answer looks like), a plan of short steps marked todo / doing / done / blocked, hypotheses with the prediction that would confirm or refute each, findings with their evidence, open unknowns, and a handoff at the end of every session so the next one continues instead of starting over.
+- **Say how you know:** *observed* (read straight from the files), *derived* (computed from them, e.g. a navigation graph) or *inferred* (judgment, e.g. what a screen is for). Observed and derived map to `[verified]`, inferred to `[inferred]`.
+- **Cite evidence** for every finding (file path plus line, resource name or offset). A claim with no evidence is a hypothesis.
+- **Absence isn't proof:** "no string found" only covers what was searched — state what was searched and record what's still unknown.
+- **Predict, then verify:** write what you expect before each check; if the result disagrees, update the hypothesis instead of explaining it away.
+- **Summary first:** list or search large outputs and read only what you need; never repeat a call that already worked or failed.
+- **Trust the parsers, not file names** to say what a file is.
+- **Static only by default:** never run the app's code or change a connected device without the user's explicit OK, and never claim runtime behaviour from static evidence alone.
+- **No secrets or personal data** (keys, tokens, user data) in notes or the dossier.
 
 ### With an IPA
 Check encryption first (`otool -l <binary> | grep -A4 LC_ENCRYPTION_INFO` → `cryptid 1` = FairPlay-encrypted). If encrypted, only use `Info.plist`, asset catalogs, storyboards/nibs, localized strings and frameworks list — and say the binary itself could not be analysed. Never attempt to break DRM.

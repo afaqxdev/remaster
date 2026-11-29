@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.1
+- Evidence-first method for analysing a supplied APK/IPA, adapted from Craft Anything's skill (credited): a `binary-notes.md` with brief, plan, hypotheses, findings with evidence, unknowns and a session handoff; observed / derived / inferred labels; absence isn't proof; predict then verify; static only without the user's OK.
+- Craft Anything listed as an optional binary-analysis tool for a user-supplied APK/IPA (Phases 1–2), for analysis only — its build step is never used to recreate the original design.
+
 ## 1.14.0
 - **Idea-driven design** (`references/domain-immersion.md`): before any concept, study the domain and its people — who and in what state, journey and stress points, real-world material, trust and rules, language, clichés to avoid — then write 3–5 "Because …, the design …" principles and one **concept seed** per sample (insight · real-world metaphor · emotion · signature moment). Every choice has a Why that names its insight; each concept gets a domain mood board.
 - **No repeated samples:** every sample shown is logged in `samples-log.md` (per app) and `~/.remaster/design-history.md` (across projects). New samples — including "design another sample" — need a new seed and must differ from every logged sample; a new project can't reuse another project's metaphor, fonts, layout + navigation or primary hue without a domain reason. A default watchlist (Inter/Poppins, blue/purple primary, 4-tab bar, white cards on grey…) needs a written reason.
