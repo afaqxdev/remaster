@@ -51,7 +51,7 @@ For each concept give: a memorable name · why it suits this app (one or two lin
 
 **Three samples, three separate designs — built from scratch, each on its own.** Every concept gets its own theme (palette, type, icons), its own **mini UI Kit** (its own buttons, cards, inputs, chips, nav bar, list rows — drawn for that concept, never a shared component with a different variant or colour), and its own **layout and navigation** (e.g. bottom tabs vs. rail vs. single stack; cards vs. full-bleed vs. editorial list; dense vs. airy). Never build Sample 2 or 3 by duplicating, recolouring or re-skinning Sample 1. In Figma each concept is its own Section on `02 · Direction` with its own components; nothing is shared between the three. When the user rejects a sample, rebuild it from scratch — don't patch the old one.
 
-**Distinctness check (before showing them):** fill this table. If two concepts share a cell — or a cell matches any sample in `samples-log.md` or another project in `~/.remaster/design-history.md` — redo it until every row differs. Add a **Seed (insight + metaphor)** row. Then run the swap test (`domain-immersion.md` §5) and log every shown sample in both files.
+**Distinctness check (before showing them):** fill this table. If two concepts share a cell — or a cell matches any sample in `samples-log.md` or another project in `~/.remaster/design-history.md` — redo it until every row differs. Add a **Seed (insight + metaphor)** row. Then run the swap test (`domain-immersion.md` §5) and the slop check (`references/slop-check.md`: direction lines, audit table, template look) and log every shown sample in both files.
 
 | | Sample 1 | Sample 2 | Sample 3 |
 |---|---|---|---|

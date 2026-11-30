@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.15.0
+- **Slop check** (`references/slop-check.md`), adapted for mobile, Figma and Flutter from unslop by Damir Sokolovsky (@heydamir), CC BY 4.0: direction lines per concept (Character — no "clean, modern, sleek, minimal, premium"; World; Moments; Signature), quiet chrome with richness in one or two content moments, and an audit table of AI-looking signs (gradients, glows, emoji icons, uppercase tracked labels, off-grid spacing, greeting/hype copy, glowing pills, glossy blobs, looping motion, RTL mistakes) with their fixes. Runs before both gates (logged on `15 · Design QA`) and in the audit; no screen with an open sign goes to a gate.
+
 ## 1.14.1
 - Evidence-first method for analysing a supplied APK/IPA, adapted from Craft Anything's skill (credited): a `binary-notes.md` with brief, plan, hypotheses, findings with evidence, unknowns and a session handoff; observed / derived / inferred labels; absence isn't proof; predict then verify; static only without the user's OK.
 - Craft Anything listed as an optional binary-analysis tool for a user-supplied APK/IPA (Phases 1–2), for analysis only — its build step is never used to recreate the original design.
