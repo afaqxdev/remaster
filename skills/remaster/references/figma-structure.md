@@ -16,7 +16,7 @@ File name: `<App> — Remaster`. Create it in Step 0 (or as soon as Figma is con
 | `07 · Screens` | 5 | Every screen, one **Section per feature**, in the chosen theme mode(s), per platform and size class where required |
 | `08 · States` | 5 | Edge cases: loading, empty, error, offline, permission, success, and engagement states (progress, reward, completion, comeback, notification settings). Accessibility: contrast annotations, focus order, screen-reader labels, large-text (200%) and small/large-screen variants |
 | `09 · App icon` | 6 | Icon research summary (search results, clichés, visual gap), three illustrated concepts each showing the app's idea, the search-grid test boards → final, small-size tests, Android adaptive/monochrome and iOS light/dark/tinted export frames |
-| `10 · Graphics` | 6 | Custom icons, illustrations, splash and onboarding visuals, empty-state art |
+| `10 · Graphics` | 6 | Icon set (from the chosen icon package), custom illustrations, splash and onboarding visuals, empty-state art |
 | `11 · Motion` | 7 | One Figma Motion timeline (or Smart Animate fallback) per key moment, with spring values and reduced-motion notes |
 | `12 · Store assets` | after Gate 1 | Play and App Store screenshots per device and locale, feature graphic |
 | `13 · Handoff` | 8 | Spec notes per screen, redlines where needed, export list, Figma-to-Flutter mapping, open questions |

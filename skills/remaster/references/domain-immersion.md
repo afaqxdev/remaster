@@ -19,6 +19,13 @@ Write the findings to `design-direction.md` → Domain and to a **Domain** board
 Derive 3–5 principles, each written as **"Because \<insight\>, the design \<does\>"** — e.g. "Because patients book while anxious, every screen shows one obvious next step." Every later design decision must trace back to a principle or an insight.
 
 ## 3. Concept seeds — each sample starts from a different idea
+**Roll the design dice first.** Models pick the same "random" choices every time, so without real randomness every project — and every user of this public skill — gets the same three samples. Run the `remaster` skill's script:
+```bash
+python3 <remaster skill folder>/scripts/design_dice.py <app-slug>            # 3 samples
+python3 <remaster skill folder>/scripts/design_dice.py <app-slug> --count 1  # "design another sample"
+```
+For a game add `--game` (`game-mode.md` §3). It draws, from real randomness, one option per axis (layout, navigation, shape, surface, type genre, colour strategy, primary hue, density, imagery, icon package, motion, onboarding) so the three samples differ on every axis and avoid what this machine has already shown (`~/.remaster/dice-history.jsonl`). Copy the table and its seed into `samples-log.md`. Each seed below **must be built on its draw**: interpret every axis through the domain (e.g. "ticket notches" becomes appointment-card perforations; hue 304° becomes a calm plum, adjusted at most ±20° for meaning and contrast). Re-roll a single axis only when the domain truly rejects it (a safety, legal or accessibility reason), written in the Why column — never because another choice feels more familiar. After the user has seen the samples, record the draw with `--record` (same `--seed`). If Python can't run, say so and write the axes by hand, flagged `[no dice]`.
+
 Before drawing anything, write one seed per concept. Each seed has: the **insight** it answers · a **real-world metaphor** from the domain · the **emotion** it targets · a **signature moment** (one interaction only this concept has). The three seeds must use three different insights and metaphors. Example for patient booking (an illustration only — never reuse it for another app):
 
 | Concept | Insight | Metaphor | Emotion | Signature moment |

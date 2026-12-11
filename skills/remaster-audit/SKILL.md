@@ -8,7 +8,8 @@ description: Remaster command — run the scripted visual and technical audit of
 Run **Phase 10** of the `remaster` workflow.
 
 0. Run the **Update check** in the `remaster` skill's `SKILL.md` (once per session).
-1. Read the `remaster` skill's `references/implementation.md` → "Phase 10".
+0b. **Context first** (`remaster` skill's `SKILL.md` → Context first): read this chat from the start, then `status.md` and `decisions.md`; write any decision missing from the files into them; say back in 3–5 lines what's approved and what you'll do next. Only then start the steps below.
+1. Read the `remaster` skill's `references/implementation.md` → "Phase 10" (Game mode with Unity: `references/unity-build.md` §6 and `game-mode.md` §8 instead — EditMode/PlayMode tests, low-end device profiling, device screenshots vs Figma, batch builds).
 2. Run every step (static analysis, tests, goldens, emulator screenshots vs Figma via `get_screenshot`, diff, performance, accessibility, reduced motion).
 3. Fix what fails and repeat until the acceptance criteria in `build-prompt.md` pass.
 4. Report honestly: passed, fixed, not verified.

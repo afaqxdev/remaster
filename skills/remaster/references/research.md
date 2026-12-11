@@ -1,7 +1,7 @@
 # Phases 1–2: Research and feature extraction
 
 ## Supplying an APK or IPA (shown to the user in Step 0)
-The skill **never downloads binaries itself**: Google Play offers no direct APK download, third-party APK mirrors are untrusted (malware risk, store terms), and App Store IPAs are FairPlay-encrypted, which the skill will not bypass. Show this guide with the real package id filled in once known:
+The skill **never downloads binaries from the internet**: Google Play offers no direct APK download, third-party APK mirrors are untrusted (malware risk, store terms), and App Store IPAs are FairPlay-encrypted, which the skill will not bypass. Show this guide with the real package id filled in once known:
 
 > **How to get the APK yourself** — if the app is installed on your own Android phone (Developer options → USB debugging on, phone connected):
 > ```bash
@@ -11,9 +11,39 @@ The skill **never downloads binaries itself**: Google Play offers no direct APK 
 > ```bash
 > adb pull /data/app/.../base.apk ./redesign/<app-slug>/apk/
 > ```
-> Then tell me where the files are. `reverse-engineer-anything` extracts features, flows, screens and data from them — never visuals.
+> Then tell me where the files are. (Starting from an idea instead? See **Idea mode** below — Remaster opens the competitors' store pages on your phone, you tap Install, and it pulls and studies them.) `reverse-engineer-anything` extracts features, flows, screens and data from them — never visuals.
 >
 > For iOS: only an IPA you can legitimately access unencrypted helps; otherwise we work from the App Store listing. Only share apps you own or have the right to analyze.
+
+## Starting from an idea — study 2–3 competitors on your phone (Idea mode)
+When the user gives an **app idea** instead of an existing app, the best competitors are studied hands-on, on the user's own Android phone, before anything is designed. Remaster takes their ideas and features, never their design.
+
+1. **Brief and keywords.** Write the idea as one sentence (what, for whom, the main job) and 3–5 keywords a user would type in the Play Store search.
+2. **Search and shortlist.** Search Google Play with each keyword (web search / the store website) and do the normal competitor analysis (5–10 apps, below). From it, pick the **2–3 apps for the deep study**: closest to the idea, well rated with many installs, updated recently, and with reviews that show what users love and hate. Show the 2–3 with the reason for each, their package id, size and price, and **wait for the user's OK**. Free apps only, unless the user agrees to buy one themselves.
+3. **Phone check.** `adb devices` must list the phone (Developer options → USB debugging on, connected, "Allow" tapped on the phone). No phone or no `adb` → say so and continue with public data, labelled `[inferred]`.
+4. **Install (the user taps Install).** Open each app's store page on the phone:
+   ```bash
+   adb shell am start -a android.intent.action.VIEW -d "market://details?id=<package.id>"
+   ```
+   The user taps **Install** themselves — Remaster never taps Install, never buys, never accepts terms or permissions on the user's behalf. Confirm with `adb shell pm list packages | grep <package.id>`.
+5. **Pull the APK** (and every split) into the project only:
+   ```bash
+   adb shell pm path <package.id>
+   adb pull <each path> ./redesign/<app-slug>/competitors/<package.id>/apk/
+   ```
+   Add `redesign/**/apk/` to the project's `.gitignore`. Never commit, upload or share a competitor's APK.
+6. **Static teardown** of each APK with the evidence-first method below (`competitors/<package.id>/binary-notes.md`): screens (activities, nav graph), features and states (strings), onboarding steps, permissions, deep links, monetization SDKs (billing, ads, subscriptions), analytics, backends — as text.
+7. **Hands-on walkthrough** (only after the user's OK, since it runs the app): launch it, go through onboarding, the main task and settings — the user drives, or Remaster taps with `adb shell input tap/swipe/text` — and take screenshots for analysis with `adb exec-out screencap -p > ./redesign/<app-slug>/competitors/<package.id>/screens/<n>.png`. Record each flow as text: steps, taps to the main value, what's asked, paywalls, friction, delights. Never sign in with the user's accounts (the user does it if needed), never buy or start a trial, never post or message, never bypass a paywall, root or certificate pinning, and never intercept network traffic.
+8. **Turn it into our feature list** — in the dossier → Competitors and a **Competitor teardown** board on Figma `01 · Research` (text only, no competitor screenshots):
+
+   | Feature / flow | App A | App B | App C | What users say (reviews) | Our decision: must-have · do better · differentiator · skip |
+   |---|---|---|---|---|---|
+
+   Plus each app's strengths, weaknesses and the gaps none of them fill → **Redesign opportunities** and the **Feature inventory** of our app (label `[verified]` when seen in the APK or walkthrough).
+9. **Do-not-copy list for every studied app** (colours, fonts, layouts, navigation, illustrations, icons, copy — as text). Competitor screenshots are read once for the teardown and never opened while designing; concepts must pass the recognition test against all of them (`domain-immersion.md` §5).
+10. **Clean up** at the end of Phase 2: ask whether to delete the pulled APKs and screenshots and whether to uninstall the apps (`adb uninstall <package.id>`, only on a yes).
+
+Decompiling can conflict with an app's terms in some places: it is used only to understand features, never to reuse code, assets, text or design, and the user confirms they're fine with it in step 2. iOS competitors: no IPA pulling (encrypted) — study their App Store listing and, if the user has an iPhone, a walkthrough the user records.
 
 ## Phase 1 — Store research
 

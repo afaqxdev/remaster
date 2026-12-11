@@ -1,6 +1,6 @@
 ---
 name: remaster
-description: Research an existing mobile app (Google Play / App Store, optional user-supplied APK or IPA), understand its features and UX, and redesign it as a modern, premium Flutter app — product designer first, Flutter developer second. Gated workflow - a 4-5 screen Figma prototype for approval, then the complete Figma design, app icon and graphics, motion system and Flutter build spec, then (only after a second approval) pixel-accurate Flutter implementation and a visual/technical audit. Use when the user wants to redesign, rebuild, modernize or "make a better version of" an existing app in Flutter, or names an app and asks for a new design for it.
+description: Research an existing mobile app (Google Play / App Store, optional user-supplied APK or IPA), understand its features and UX, and redesign it as a modern, premium Flutter app — product designer first, Flutter developer second. Gated workflow - a 4-5 screen Figma prototype for approval, then the complete Figma design, app icon and graphics, motion system and Flutter build spec, then (only after a second approval) pixel-accurate Flutter implementation and a visual/technical audit. Use when the user wants to redesign, rebuild, modernize or "make a better version of" an existing app in Flutter, or names an app and asks for a new design for it. Also for mobile games (Game mode: glossy 3D game UI, built in Unity). Also use when the user has only an app idea ("I want to build an app that…", "make an app for…") — Idea mode studies 2–3 Play Store competitors on the user's phone first.
 ---
 
 # Remaster
@@ -18,16 +18,16 @@ Turn any existing app into a modern, premium Flutter app. Act as a **product des
 5. **Ask, don't invent.** When purpose, audience, business logic, navigation or monetization is unclear and it changes the design, ask one concise question. Don't ask what you can discover.
 6. **No silent omissions.** Every feature in the dossier ends up with a screen, a flow, or a written reason why it needs none.
 7. **Modern, new components.** Use the modern-UI vocabulary as options for *this* app (never a fixed house style), avoid every quality red flag, and run the self-review loop (screenshot → check → fix) in `references/design.md` before showing anything.
-8. **Attractive, proper color.** A confident brand hue, deliberate accent, semantic colors tuned to the palette, measured contrast, designed themes in the mode the user chose (light, dark or both — asked when the design phase starts) — see the color composition check in `references/design.md`.
-9. **Premium quality bar, including graphics.** Modern graphics, custom icons, a distinctive app icon and purposeful motion are **required deliverables**, not extras. Follow `references/visual-quality.md` and answer its 5-question professional review for every screen.
+8. **Attractive, proper color.** A confident brand hue used as the accent — on actions and the one or two rich moments per screen, over quiet neutral surfaces (`references/slop-check.md`) — semantic colors tuned to the palette, measured contrast, designed themes in the mode the user chose (light, dark or both — asked when the design phase starts) — see the color composition check in `references/design.md`.
+9. **Premium quality bar, including graphics.** Modern graphics, icons from one modern icon package (`references/visual-quality.md` §3), custom illustrations, a distinctive app icon and purposeful motion are **required deliverables**, not extras. Follow `references/visual-quality.md` and answer its 5-question professional review for every screen.
 10. **No unnecessary rewrites.** In an existing Flutter project, preserve working business logic, dependencies, architecture and configuration unless a change is justified and approved. Read the project's own rules (CLAUDE.md, README, lint config, conventions) before changing anything.
 11. **UI Kit first, never a reskin.** Before any screen is designed or coded, build and validate a complete original UI Kit (tokens, components with all states, icons, motion, the chosen theme mode(s), responsive rules) per `references/ui-kit.md`, apply it to every screen, and prove each screen changed beyond colours.
-12. **App-aware, never a template.** Understand the product first, research when it changes a decision, then study the domain and its people (`references/domain-immersion.md`) and derive the visual language from this app's idea, its users' states and journey, real-world domain material and brand — every sample grown from its own concept seed, logged, and never repeated within a project or across projects. Never carry one project's style, layouts, palette or onboarding structure into another; design every screen — especially onboarding — for its own purpose (`references/design.md` → App-aware direction).
+12. **App-aware, never a template.** Understand the product first, research when it changes a decision, then study the domain and its people (`references/domain-immersion.md`) and derive the visual language from this app's idea, its users' states and journey, real-world domain material and brand — every sample grown from its own concept seed built on a random design-dice draw (`scripts/design_dice.py`), logged, and never repeated within a project or across projects. Never carry one project's style, layouts, palette or onboarding structure into another; design every screen — especially onboarding — for its own purpose (`references/design.md` → App-aware direction).
 13. **Ethical engagement.** Design for voluntary return, never compulsive use: no deceptive countdowns, fake scarcity or social proof, punishing streaks, artificial waits or hard-to-leave flows; streaks and reminders stay optional. Add retention mechanics only after the engagement strategy is approved (`references/engagement.md`).
 
 ## Update check (start of every run, once per session)
 
-Installed version: **1.15.0**
+Installed version: **1.16.0**
 
 Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/plugin.json` (WebFetch or `curl -s -m 5`) and compare its `version` with the installed version above.
 - **Newer version available:** ask in one line — *"Remaster <new> is available (you have <installed>). Update now, or continue with this version?"* Wait for the answer.
@@ -35,18 +35,28 @@ Fetch `https://raw.githubusercontent.com/afaqxdev/remaster/main/.claude-plugin/p
   - **Continue:** carry on; don't ask again this session.
 - **Same version, offline, or the fetch fails:** say nothing and continue. Never block the user's request on the check, and never update without a yes.
 
+## Context first (every command, before any step)
+A command never starts blind. Before doing anything, rebuild what the user already said and decided:
+1. **Read this chat from the start**, not only the last message: the app or idea, answers to Step 0, approvals and gates, rejected samples and why, corrections, preferences ("no purple", "bigger buttons"), and anything the user said to keep or avoid. The newest instruction wins over an older one.
+2. **Read the project's memory:** `redesign/<app-slug>/status.md`, `decisions.md`, `samples-log.md` and the files the current phase depends on (dossier, `design-direction.md`, the Figma file).
+3. **Merge them:** anything decided in the chat but missing from the files is written into `decisions.md` (date · decision · the user's words) and `status.md` now. If the chat and the files disagree, ask which one is right — never pick silently.
+4. **Say it back in 3–5 lines** before the first action: what's approved, what this command will do next, and anything still open. Then continue.
+
+**New chat?** The earlier chat isn't visible, so the files are the history: that's why every decision goes into `decisions.md` as it happens. If `status.md` is missing or looks out of date, ask the user before going on (and, only if they agree, read earlier session transcripts they point to).
+
 ## Step 0 — Project discovery (ask before doing anything)
 
 Ask in a single message:
-1. App name or Google Play / App Store URL?
+1. App name or Google Play / App Store URL — **or just your app idea?** (An idea starts Idea mode: Remaster finds the 2–3 best competitors in the Play Store, you install them on your Android phone, and it studies them — `references/research.md` → Idea mode.)
 2. Target platform: Android, iOS, or both?
 3. Can you provide the APK or IPA? (Optional. Enables deeper analysis; without it we use public listings, screenshots and reviews.)
 4. New Flutter project, or an existing codebase (path)? Is source code available?
 5. Any existing design assets (brand, logo, fonts, Figma) to respect, and which deliverables do you need (Figma only, or Figma + Flutter code)?
 6. Monthly budget for paid services (APIs, backend, hosting, maps, AI, SMS…)? **0** = start from zero: free tiers, open-source and on-device options only. Otherwise a rough monthly amount.
-7. Who needs access to the Figma file? Email addresses (e.g. you, your developer, your client), and whether each can view or edit.
+7. Is it a **game**? If yes, which engine — Unity (recommended for 3D and rich effects) or Flutter + Flame (simple 2D)? Game mode follows `references/game-mode.md`: glossy 3D game UI, game UI kit, juice, and a Unity build.
+8. Who needs access to the Figma file? Email addresses (e.g. you, your developer, your client), and whether each can view or edit.
 
-With question 3, include the **"Supplying an APK or IPA"** guide from `references/research.md` (the skill never downloads binaries itself).
+With question 3, include the **"Supplying an APK or IPA"** guide from `references/research.md` (the skill never downloads binaries from the internet; in Idea mode it opens store pages on your connected phone, you tap Install, and it pulls the installed APKs).
 
 Record the Figma access list (email + view/edit) in `status.md`; it is used when the file is created and again in the final README (Phase 10). Record the budget in `status.md` and `app-dossier.md`; it governs every service choice (`references/research.md` → Services & cost). **The budget changes which provider powers a feature, never the feature list, the design or its quality.** A 0 budget still gets every feature in the dossier, every screen and state, and the full premium design. With budget 0, never pick a paid-only service: find a free provider for the same feature and say what its free tier limits. If no free provider exists, keep the feature and ask the user how to power it — never drop, simplify or hide it on your own.
 
@@ -58,7 +68,7 @@ Before using a skill, check it is installed and read its instructions once; if i
 
 | Phase | Load | Never load here |
 |---|---|---|
-| 0–2 Discovery & research | WebSearch/WebFetch/`curl`; `competitive-teardown` (competitor analysis); `ux-researcher-designer` (personas, journeys from reviews); `reverse-engineer-anything` only if a binary is supplied; Figma MCP (`figma-use`) for the **01 · Research** boards | design skills, Ponytail |
+| 0–2 Discovery & research | WebSearch/WebFetch/`curl`; `competitive-teardown` (competitor analysis); `ux-researcher-designer` (personas, journeys from reviews); `reverse-engineer-anything` only if a binary is supplied or pulled in Idea mode; Figma MCP (`figma-use`) for the **01 · Research** boards | design skills, Ponytail |
 | 2b Engagement | WebSearch/WebFetch (reference apps, only when it changes a decision); `ux-researcher-designer` (reasons to return/abandon); `product-analytics` or `experiment-designer` (measurement plan) if installed | design skills, Ponytail |
 | 3–4 Direction & prototype | `ui-ux-pro-max`, `emil-design-eng`, `ui-design-system` (tokens); `apple-hig-expert` only if iOS is a target; Figma MCP (`figma-use`, `figma-generate-design`) | Ponytail, Flutter tooling |
 | 5–7 Full design, graphics, motion | Figma MCP + `figma-use-motion` (timelines) — read `references/motion-research.md`; `ui-design-system` (component docs); `apple-hig-expert` (iOS only); `design` (icons/app icon) or `brand` when making graphics; `design:design-critique` / `design:accessibility-review` for reviews; `animate` for motion decisions | Ponytail, Flutter tooling |
@@ -79,13 +89,14 @@ Read each reference file when you reach its phase — not before.
 
 | Phase | Reference | Output |
 |---|---|---|
+| Game mode (any phase, when the app is a game) | [references/game-mode.md](references/game-mode.md) | game teardown, glossy 3D game UI kit, juice; build with [references/unity-build.md](references/unity-build.md) (structure, code standards, graphics pipeline, U9a–U9e, profiling, builds) |
 | 1–2. Research & app dossier (store, reviews, competitors, flows; binary if supplied) | [references/research.md](references/research.md) | `app-dossier.md` — feature inventory, user journeys, pain points, competitor notes, do-not-copy list |
 | 2b. Engagement, retention & habit design (loop, smallest set of mechanics, retention UX, ethics, measurement) → **user approval** | [references/engagement.md](references/engagement.md) | `engagement-retention.md` |
 | 3. Visual direction & design skills (asks first: **light, dark or both?**) | [references/domain-immersion.md](references/domain-immersion.md), [references/signature-elements.md](references/signature-elements.md), [references/slop-check.md](references/slop-check.md), [references/design.md](references/design.md), [references/visual-quality.md](references/visual-quality.md) | `design-direction.md` — domain study, principles, concept seeds, navigation/typography/onboarding research, colors, type, spacing, shapes, icon style, illustration style, motion principles, light/dark |
 | 4. **UI Kit, then Figma prototype** (3 fully separate theme concepts — own theme, components, layout — → user pick → validated kit board → smallest representative screen set in the chosen theme mode(s), no code) | [references/design.md](references/design.md) | Figma Foundations + prototype screens, `sample-design.md`, draft `build-prompt.md` |
 | **GATE 1** | — | User approves style, colors, type, layout, navigation, graphics, motion direction |
 | 5. Complete Figma design (every screen & state, responsive, chosen theme mode(s), a11y) | [references/design.md](references/design.md) | `design-system.md`, `screen-specifications.md`, `ux-flows.md` |
-| 6. Graphics & app icon (3 icon concepts → final + exports; custom icons, illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma `09 · App icon` and `10 · Graphics` pages, export-ready assets |
+| 6. Graphics & app icon (3 icon concepts → final + exports; icon set from the chosen package, custom illustrations, splash & onboarding visuals) | [references/visual-quality.md](references/visual-quality.md) | Figma `09 · App icon` and `10 · Graphics` pages, export-ready assets |
 | 7. Motion system + **key-moment prototypes in Figma** (success/correct action, level or task complete, error, splash, onboarding) | [references/motion-flutter.md](references/motion-flutter.md) | `motion-system.md`, Figma `11 · Motion` page |
 | 8. Development spec — asks first: **state management** and **project structure** (options + recommendation); then **architecture & data contract** (folders, state management, GoRouter routes, models, repositories, mock data layer) + completeness audit | [references/build-prompt.md](references/build-prompt.md), [references/audit.md](references/audit.md) | `build-prompt.md`, `completeness-checklist.md` |
 | Store assets (any time after Gate 1) | [references/store-assets.md](references/store-assets.md) | Play/App Store screenshots + feature graphic (`/remaster-store-assets`) |
@@ -117,7 +128,7 @@ First run the **final Figma audit** (`figma-structure.md`) and show its page-by-
 - Prefer the simplest solution that keeps correctness, security, accessibility and approved design quality; finish each task in as few necessary steps as possible without skipping verification.
 
 ### Handoff file and fresh sessions
-Keep `redesign/<app-slug>/status.md` (≤ 20 lines): current phase, approved decisions, Figma link + key node ids, open questions, next step. Update it at the end of every phase.
+Keep `redesign/<app-slug>/status.md` (≤ 20 lines): current phase, approved decisions, Figma link + key node ids, open questions, next step. Update it at the end of every phase. Keep `redesign/<app-slug>/decisions.md` as the full history: append every decision, approval, rejection and correction the moment the user makes it (date · decision · the user's words), so a later command or a new chat knows everything that was said.
 
 Suggest a fresh session (the user runs `/clear` or opens a new one) at these points, starting with: *"Use remaster. Read `redesign/<app-slug>/status.md` and continue."*
 - after **Gate 1** (research is done; Phase 5 needs only the artifacts and the Figma file),

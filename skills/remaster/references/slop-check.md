@@ -29,6 +29,7 @@ Not slop, but what a cleaned screen falls back to when nobody decided: a pure gr
 ## 4. Where it runs
 - **Before showing concepts (Gate 1)** and **before Gate 2:** audit every screen and kit component; write the findings and fixes to `design-direction.md` → Slop check and a frame on `15 · Design QA` (sign · where · fix · done). Nothing with an open sign goes to a gate.
 - **Audit phase:** run the table against the built Flutter screens too.
+- **Games:** use the game-mode slop check (`game-mode.md` §7) — gloss, bevels, gradients in one hue and reward glows are allowed there.
 - Rules from `domain-immersion.md`, `signature-elements.md` and the user's approved direction win where they differ (e.g. animated onboarding with purpose is required, not slop).
 
 ## 5. Do not

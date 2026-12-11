@@ -8,6 +8,7 @@ description: Remaster command — design engagement, retention and habit mechani
 Run **Phase 2b** of the `remaster` workflow.
 
 0. Run the **Update check** in the `remaster` skill's `SKILL.md` (once per session).
+0b. **Context first** (`remaster` skill's `SKILL.md` → Context first): read this chat from the start, then `status.md` and `decisions.md`; write any decision missing from the files into them; say back in 3–5 lines what's approved and what you'll do next. Only then start the steps below.
 1. Read `status.md` and `app-dossier.md` (run `/remaster-research` first if there is no dossier).
 2. Read the `remaster` skill's `SKILL.md` (rules) and `references/engagement.md`.
 3. Research reference apps only as far as decisions need; define the core loop; pick the smallest set of mechanics with justification and priority; design the retention UX; tick the ethical checklist; write the measurement plan.

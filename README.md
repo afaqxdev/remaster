@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.15.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.16.0-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -49,7 +49,7 @@ It takes the *idea* from the original app, never its design.
 
 | Phase | What happens | You get |
 |---|---|---|
-| **0 · Discovery** | App, platform, optional APK/IPA (with a safe "supply it yourself" guide), project, assets, **budget**, Figma access emails (0 = free providers only; features and design stay the same) | `status.md` |
+| **0 · Discovery** | App **or just an idea** (Idea mode: study 2–3 competitors on your phone), platform, optional APK/IPA (with a safe "supply it yourself" guide), project, assets, **budget**, Figma access emails (0 = free providers only; features and design stay the same) | `status.md` |
 | **1–2 · Research** | Store listing, review themes, 2–4 competitors, missing features, services & cost (free alternatives on a 0 budget) | `app-dossier.md` + do-not-copy list, also written on the Figma **01 · Research** page |
 | **2b · Engagement** | Reasons users return or leave, core loop, chosen mechanics (progress, rewards, discovery, optional streaks, notifications), ethics checklist, measurement plan — **you approve before any retention UI** | `engagement-retention.md` |
 | **3 · Direction** | Studies the domain and its people (e.g. patients' anxiety, journey, real-world clinic material), writes design principles and one idea seed per sample; samples never repeat within a project or across projects; then brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
@@ -140,7 +140,7 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 1. **Ideas, not copies.** The original app's screens, layouts, wording, colours, fonts, icons and design system are never reused; screenshots are read once for a text inventory and never opened again.
 2. **No fake evidence, no fake completion.** Nothing is claimed that wasn't accessed, created or verified.
 3. **No design before Gate 1, no code before Gate 2.**
-4. **Never downloads apps or bypasses DRM.** You supply your own APK/IPA if you want deeper analysis.
+4. **Never downloads apps from the internet or bypasses DRM.** You supply your own APK/IPA, or in Idea mode you install 2–3 competitors on your own phone and Remaster pulls and studies them — features only, never their design.
 5. **Modern, premium, accessible** — enforced checklists, measured contrast, reduced-motion fallbacks.
 6. **Respects your project** — existing architecture, state management and logic are preserved.
 
@@ -152,7 +152,13 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 
 **Will it clone the app I name?** No. It extracts *what the app does* and *what users want*, then designs something new. Choices that match the original get changed.
 
-**Does it download the APK from the store?** No. Store APK mirrors are unsafe and App Store IPAs are encrypted. It shows you how to pull an APK from your own phone with `adb`, or works from public store data.
+**Does it download the APK from the store?** Not from the internet — APK mirrors are unsafe and App Store IPAs are encrypted. It shows you how to pull an APK from your own phone with `adb`, or works from public store data.
+
+**If 100 people use Remaster, will they get the same designs?** No. Models repeat the same "random" choices, so before any sample Remaster rolls real dice (`skills/remaster/scripts/design_dice.py`): one random option per design axis — layout, navigation, shapes, surfaces, type, colour strategy, hue, density, imagery, icon package, motion, onboarding — about 4.8 billion combinations, times 360 hues. The three samples differ on every axis, your earlier samples are avoided, and each draw is then shaped to the app's domain, so the same app gets different designs for different people.
+
+**Does it do games?** Yes — Game mode. For a game it researches the core loop, economy and first-time experience of 2–3 genre competitors, designs a glossy, "oily" 3D game UI (layered gloss buttons, bevels, outlines, one light direction, rendered 3D currencies and icons) with a full game UI kit (HUD, popups, rewards, shop, level map, results) and juicy motion, then builds it in **Unity** with its own track: you choose the Unity version, URP, uGUI or UI Toolkit and the architecture; it sets up the folder structure, code standards, a graphics pipeline (Clear Coat or MatCap gloss, reflection probes, TextMeshPro presets, quality levels), five build phases, tests, low-end profiling and batch builds. Simple 2D games can use Flutter + Flame instead.
+
+**I only have an idea, not an app. What happens?** Idea mode: Remaster searches the Play Store, shortlists the 2–3 best competitors with reasons, and after your OK opens their store pages on your connected Android phone. You tap Install; it pulls the APKs, studies them (screens, features, onboarding, monetization) and walks through them with you, then turns that into a feature table — must-have, do better, differentiator, skip — before designing something original.
 
 **Do I need a paid Figma plan?** The Figma MCP server must be connected. Figma Motion timelines depend on your plan's access to Motion; without it Remaster falls back to Smart Animate prototypes.
 

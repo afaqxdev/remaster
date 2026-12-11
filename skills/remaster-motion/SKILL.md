@@ -8,6 +8,7 @@ description: Remaster command — design the key-moment animations (success, lev
 Run **Phase 7** of the `remaster` workflow.
 
 0. Run the **Update check** in the `remaster` skill's `SKILL.md` (once per session).
+0b. **Context first** (`remaster` skill's `SKILL.md` → Context first): read this chat from the start, then `status.md` and `decisions.md`; write any decision missing from the files into them; say back in 3–5 lines what's approved and what you'll do next. Only then start the steps below.
 1. Read `status.md`; Gate 1 must be approved.
 2. Read the `remaster` skill's `references/motion-research.md` and `references/motion-flutter.md`; load Figma's `figma-use` + `figma-use-motion` skills.
 3. Build one Figma Motion timeline per key moment (fallback: Smart Animate keyframes), modern vocabulary, `CUSTOM_SPRING` bounce values, reduced-motion notes.
