@@ -13,5 +13,5 @@ Run **Phase 9** of the `remaster` workflow.
 
 1. Read `status.md` and `build-prompt.md`. If Gate 2 isn't recorded, ask: "The Figma design is complete and audited. Shall I convert it into Flutter code?" and wait for an explicit yes. If `status.md` has no state management or project structure, ask both first (`build-prompt.md` → Ask first) — never pick silently.
 2. Read the `remaster` skill's `references/implementation.md` and `references/motion-research.md`; load `ponytail` and Figma's `figma-implement-motion`.
-3. Work one sub-step at a time (9a → 9d), verifying each. UI depends only on injected interfaces; 9c → 9d changes DI bindings only.
+3. **Project rules first** (`references/implementation.md`): find and read every rules file, write `rules-checklist.md`, and follow the rules over Remaster's defaults. Before each screen, re-read them and look for what to reuse; after each screen, run `scripts/rules_check.py` and `flutter analyze` and fix every error. Work one sub-step at a time (9a → 9d), verifying each. UI depends only on injected interfaces; 9c → 9d changes DI bindings only.
 4. Never simplify the design to write less code. Update `status.md`.

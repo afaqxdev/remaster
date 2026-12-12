@@ -3,20 +3,37 @@
 After Phase 4, write a short version that covers only the approved sample. In Phase 8, rewrite it as the full prompt that maps **every Figma screen, component, asset, interaction and animation** to its implementation, and documents dependencies, project conventions, localization, accessibility and acceptance criteria. It must let Claude implement the design without guessing: link to the other deliverables for detail, but put every decision that affects code in the prompt itself.
 
 ## Ask first: state management and project structure (start of Phase 8)
-Before writing the spec, ask both in one message, with options and a recommendation for this app. Never pick silently.
+**If the project's rules or its existing code already decide these** (e.g. "Provider + MVVM" and a set `lib/` tree), use them: show what you found, ask "Keep this?", and don't offer alternatives or recommend another pattern. Only ask the questions below when nothing decides them.
 
-**"Which state management do you want?"**
-1. **Riverpod** (recommended for most new apps) — compile-safe, easy to test, dependency injection built in.
-2. **Bloc / Cubit** — explicit events and states; suits larger teams and complex flows; more boilerplate.
-3. **Provider** — simplest; fine for small apps with little shared state.
-4. **GetX** — fast to write, but mixes navigation, DI and state; harder to test and scale.
-Other choices (MobX, Signals, …) are welcome.
+**MVVM is the architecture — always.** Whatever state management is chosen, the app is built as MVVM:
+- **View** (`screens/`, `widgets/`): layout and presentation only. It reads ViewModel state and calls ViewModel actions. No API, SDK or database calls, no business rules, no `if (isDark)` styling.
+- **ViewModel** (`viewmodels/`, one per screen or flow): holds the screen's state (loading, data, empty, error), exposes actions, validates input and calls repositories. No widgets and no `BuildContext` inside; navigation and messages go out as events or callbacks the View handles. Disposes its listeners and streams.
+- **Repository** (`data/repositories/`): one place per data source, behind a contract the ViewModel depends on.
+- **Service** (`data/services/`): wraps third-party SDKs (Firebase, RevenueCat, notifications, analytics).
+- **Model** (`models/`): plain data classes with `fromJson` / `toJson` / `copyWith`.
+- Rebuild only what changed: `Selector` / `Consumer` / `context.select` (or the chosen library's equivalent) around the smallest subtree, never the whole screen.
 
-**"Which project structure do you want?"** — show each as a short folder tree:
-1. **Feature-first, clean architecture** (recommended for most apps) — `lib/core/…`, `lib/features/<feature>/{data,domain,presentation}`.
-2. **Feature-first, simple** — `lib/features/<feature>/{models,screens,widgets,state}`; less layering for small apps.
-3. **Layer-first** — `lib/{data,domain,presentation}/<feature>`; one layer per folder.
-4. **MVVM** — `lib/{models,views,viewmodels,services}`.
+Before writing the spec, ask in one message, with options and a recommendation for this app. Never pick silently.
+
+**"Which state management should drive the ViewModels?"**
+1. **Provider + ChangeNotifier ViewModels** (recommended) — the classic MVVM fit: each ViewModel is a `ChangeNotifier`, provided above its screen, read with `Selector`/`Consumer`; simple, easy to hand over.
+2. **Riverpod** — ViewModels as `Notifier`/`AsyncNotifier`; compile-safe, DI built in; still MVVM (View → Notifier → Repository).
+3. **Bloc / Cubit** — a Cubit per screen acts as the ViewModel; explicit states; more boilerplate.
+4. **GetX** — `GetxController` as the ViewModel; fast, but mixes navigation and DI; use only if the team already does.
+Other choices (MobX, Signals…) work too — the layers stay MVVM.
+
+**"Which MVVM folder structure do you want?"** — show each as a short folder tree:
+1. **Feature-first MVVM** (recommended) —
+   ```
+   lib/
+     app/ (app.dart, routes/)
+     core/ (constants/: app_colors, app_text_styles, app_dimens, app_images, app_icons · theme/ · utils/ · network/)
+     l10n/
+     data/ (models/, repositories/, services/)
+     features/<feature>/ (models/, viewmodels/, widgets/, screens/)
+     shared/components/
+   ```
+2. **Layer-first MVVM** — `lib/{models,views,viewmodels,repositories,services}` with a sub-folder per feature; fine for small apps.
 
 **Existing project:** detect what it already uses, show it, and ask "Keep this?" — changing it needs a reason and the user's yes.
 Record both answers in `status.md` and in §2 below; Gate 2 restates them; the final `README.md` documents them (`implementation.md` → Phase 10 step 7).
