@@ -5,7 +5,7 @@
   <img src="assets/logo.svg" alt="Remaster" width="360">
 </picture>
 
-### Turn any app into a premium Flutter app.
+### Turn any app into a premium Flutter app — and any game into a polished Unity game.
 
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
@@ -14,6 +14,7 @@
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Unity](https://img.shields.io/badge/Unity-Game_mode-222C37?style=flat-square&logo=unity&logoColor=white)](#game-mode--unity)
 [![Figma MCP](https://img.shields.io/badge/Figma-MCP_%2B_Motion-E9A23B?style=flat-square&logo=figma&logoColor=white)](#works-best-with)
 [![Stars](https://img.shields.io/github/stars/afaqxdev/remaster?style=flat-square&color=0E7C74)](https://github.com/afaqxdev/remaster/stargazers)
 
@@ -66,6 +67,22 @@ It takes the *idea* from the original app, never its design.
 | **9 · Flutter** | Your project's rules first → 9a tokens & widgets → 9b screens & routes → 9c states (mocks only if your rules allow) → 9d graphics, motion, real data; `rules_check.py` + `flutter analyze` after every screen (file-size limits, no hardcoded colours/text/assets, no SDK calls in UI) | Flutter code |
 | **10 · Audit** | Project-rules check, `flutter analyze`, unit/widget/golden/integration tests, emulator vs Figma diff, perf, a11y | Pass/fix report + final `README.md`: chosen state management and folder structure, store-ready main features and the Figma link, shared and verified for everyone on your access list |
 
+## Game mode — Unity
+
+A game is a different project from an app, so Remaster gives it its own track ([game-mode.md](skills/remaster/references/game-mode.md), [unity-build.md](skills/remaster/references/unity-build.md)). Step 0 asks whether it's a game and which engine: **Unity** (recommended for 3D and rich effects) or Flutter + Flame for simple 2D games.
+
+| Phase | In Game mode |
+|---|---|
+| **Research** | Core loop, meta loop, economy, first-time experience, HUD, session length and monetization of the game and 2–3 genre competitors (Idea mode works for games too) |
+| **Direction** | Game design dice (`design_dice.py --game`): world, material, frame style, button shape, type, palette, light, HUD layout, icon style, motion, onboarding — so every game looks different |
+| **Look** | Glossy, "oily" 3D game UI: layered buttons (gloss highlight, one-hue gradient, bevel, outline, ledge, tinted shadow), one light direction, one material per sample (jelly candy, liquid chrome, glazed ceramic, frosted ice…), rendered 3D coins, gems, chests and icons |
+| **Game UI kit** | Buttons, frames and ribbons, HUD (currency, health, score, timer), rewards (stars, chests, coin fly-to-counter), and every screen: loading, lobby, level map, pause, win/lose, shop, daily reward, inventory, settings, tutorial |
+| **Juice** | Squash-and-overshoot presses, bouncy popups, reward bursts and counters, gloss sweeps — with a reduced-effects setting |
+| **Unity build** | You choose Unity version, URP, uGUI or UI Toolkit, architecture, async and tweening; then a set `Assets/_Project/` structure, C# code standards (ScriptableObject data, services behind interfaces, pooling, no per-frame allocations), a graphics pipeline (URP Clear Coat or MatCap gloss, reflection probes, rendered-icon scene, TextMeshPro presets, quality levels) and five build phases U9a–U9e |
+| **Audit** | EditMode/PlayMode tests in batch mode, 60 fps profiling on a low-end Android phone, device screenshots vs Figma, scripted Android AAB / iOS builds |
+
+Ethics still apply: no fake timers, pushy offers or hidden loot-box odds.
+
 ## Figma file structure
 
 Every project gets the same Figma file layout ([details](skills/remaster/references/figma-structure.md)):
@@ -78,8 +95,6 @@ Every project gets the same Figma file layout ([details](skills/remaster/referen
 — Archive
 ```
 
-**Games:** Game mode swaps in a game teardown, a glossy 3D game UI kit and a Unity build (Phases 8–10 follow [unity-build.md](skills/remaster/references/unity-build.md)).
-
 Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a `Draft → In review → Approved` badge. Pages are created phase by phase, filled with real designs, checked by screenshot and tracked as COMPLETE / IN PROGRESS / BLOCKED / NOT STARTED — an empty page never counts as progress.
 
 ## Commands
@@ -91,13 +106,13 @@ Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a 
 | `/remaster-engagement` | Why users return or leave → core loop → the smallest set of ethical retention mechanics + measurement plan → `engagement-retention.md` |
 | `/remaster-sample` | 3 theme concepts → UI Kit → representative Figma screens (asks: light, dark or both) → Gate 1 |
 | `/remaster-motion` | Key moments as Figma Motion timelines → `motion-system.md` |
-| `/remaster-build` | Flutter build 9a → 9d (only after Gate 2) |
+| `/remaster-build` | Flutter build 9a → 9d, or the Unity build U9a → U9e in Game mode (only after Gate 2) |
 | `/remaster-audit` | Scripted visual + technical audit |
 | `/remaster-store-assets` | Google Play & App Store screenshots + feature graphic: a story and style derived from the app, exact store sizes |
 | `/remaster-status` | Where your project stands and the next command |
 | `/remaster-help` | Quick reference |
 
-Or just ask: *"Remaster the app at https://play.google.com/store/apps/details?id=… for Android."* or *"I want to build an app that helps patients book doctors."*
+Or just ask: *"Remaster the app at https://play.google.com/store/apps/details?id=… for Android."* or *"I want to build an app that helps patients book doctors."* or *"Remaster this puzzle game in Unity."*
 
 Every command starts by reading the whole chat and the project's `status.md` and `decisions.md`, then tells you in a few lines what's approved and what it will do next — so nothing you said earlier gets lost.
 
