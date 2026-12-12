@@ -23,12 +23,13 @@
 
 ---
 
-**Remaster** is an agent skill for Claude Code. Name any app on Google Play or the App Store and it works like a **product designer first and a Flutter developer second**:
+**Remaster** is an agent skill for Claude Code. Name any app on Google Play or the App Store — or just describe your idea — and it works like a **product designer first and a Flutter developer second**:
 
-- **Researches** the app, its reviews and its competitors.
+- **Researches** the app, its reviews and its competitors (from an idea: it studies 2–3 competitors on your own phone).
 - **Designs** a modern, original redesign in **Figma**: light, dark or both (you choose), every screen and state, app icon, and animated key moments.
 - **Stops for your approval** at two gates.
-- **Builds** the approved design in **Flutter** and audits it against Figma.
+- **Builds** the approved design in **Flutter** (MVVM, following your project's rules) and audits it against Figma.
+- **Games too:** a glossy 3D game UI, built in **Unity** with its own track.
 
 It takes the *idea* from the original app, never its design.
 
@@ -40,6 +41,8 @@ It takes the *idea* from the original app, never its design.
 | Screens invented from screenshots | Feature list from store data, reviews, competitors and (optionally) your APK — every claim labeled *verified / inferred / assumption* |
 | Code starts before anyone agreed on the look | **Gate 1**: you approve a Figma prototype in the theme mode you chose. **Gate 2**: you say yes before any code. |
 | One template look for every app | An **app-aware** design system derived from each product's purpose, audience and brand — plus a colour-composition check and a design review on every screen |
+| Every user gets the same "AI" samples | **Design dice** — a real random draw per sample across 12 design axes — plus a no-repeat log, a swap test and a **slop check** against AI-looking UI |
+| Code that ignores your team's rules | Your `rules.md` / `CLAUDE.md` / `AGENTS.md` **override Remaster's defaults**, and a rules checker runs after every screen |
 | "Add some animation" | Key moments built as **Figma Motion timelines** whose springs map 1:1 to Flutter |
 | "Looks done" | Scripted audit: analysis, golden tests, emulator screenshots compared with Figma |
 
@@ -50,18 +53,18 @@ It takes the *idea* from the original app, never its design.
 | Phase | What happens | You get |
 |---|---|---|
 | **0 · Discovery** | App **or just an idea** (Idea mode: study 2–3 competitors on your phone), platform, optional APK/IPA (with a safe "supply it yourself" guide), project, assets, **budget**, Figma access emails (0 = free providers only; features and design stay the same) | `status.md` |
-| **1–2 · Research** | Store listing, review themes, 2–4 competitors, missing features, services & cost (free alternatives on a 0 budget) | `app-dossier.md` + do-not-copy list, also written on the Figma **01 · Research** page |
+| **1–2 · Research** | Store listing, review themes, a 5–10 competitor teardown (Idea mode: 2–3 studied hands-on on your phone), missing features, services & cost (free alternatives on a 0 budget) | `app-dossier.md` + do-not-copy list, also written on the Figma **01 · Research** page |
 | **2b · Engagement** | Reasons users return or leave, core loop, chosen mechanics (progress, rewards, discovery, optional streaks, notifications), ethics checklist, measurement plan — **you approve before any retention UI** | `engagement-retention.md` |
-| **3 · Direction** | Studies the domain and its people (e.g. patients' anxiety, journey, real-world clinic material), writes design principles and one idea seed per sample; samples never repeat within a project or across projects; then brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
-| **4 · Prototype** | 3 app-specific theme concepts, each its own design (theme, components, layout, navigation) → your pick → UI Kit → a small representative screen set in the theme you chose: light, dark or both | Figma file |
+| **3 · Direction** | Studies the domain and its people (e.g. patients' anxiety, journey, real-world clinic material), writes design principles and one idea seed per sample; samples start from a random **design-dice** draw and never repeat within a project or across projects; then brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
+| **4 · Prototype** | 3 app-specific theme concepts, each its own design (theme, components, layout, navigation), checked for AI-looking slop → your pick → the complete UI Kit (every component and state) → a small representative screen set in the theme you chose: light, dark or both | Figma file |
 | **⛔ Gate 1** | You approve style, colours, type, layout, navigation, motion | — |
 | **5 · Full design** | Every screen and state (loading, empty, error, offline…), responsive, accessible | `design-system.md`, `screen-specifications.md`, `ux-flows.md`, `design-tokens.json` |
-| **6 · Icon & graphics** | 3 app-icon concepts → final + Android/iOS exports, custom icons, illustrations | Figma `09 · App icon` & `10 · Graphics` pages |
+| **6 · Icon & graphics** | Store-search research → 3 app-icon concepts that show the app's idea → final + Android/iOS exports; icon set from one modern icon package; custom illustrations | Figma `09 · App icon` & `10 · Graphics` pages |
 | **7 · Motion** | Success, level-complete, errors, splash, onboarding as Figma Motion timelines | `motion-system.md` |
 | **8 · Dev spec** | Always **MVVM** (View → ViewModel → Repository → Service); you pick what powers the ViewModels (Provider recommended, or Riverpod, Bloc, GetX…) and the MVVM folder structure — or it follows your project's rules; then architecture, DI, routes, data contract, mock data, acceptance criteria | `build-prompt.md`, completeness checklist |
 | **⛔ Gate 2** | "The Figma design is complete and audited. Shall I convert it into Flutter code?" | — |
-| **9 · Flutter** | 9a tokens & widgets → 9b screens & routes → 9c states with injected mocks → 9d graphics, motion, real data | Flutter code |
-| **10 · Audit** | `flutter analyze`, unit/widget/golden/integration tests, emulator vs Figma diff, perf, a11y | Pass/fix report + final `README.md`: chosen state management and folder structure, store-ready main features and the Figma link, shared and verified for everyone on your access list |
+| **9 · Flutter** | Your project's rules first → 9a tokens & widgets → 9b screens & routes → 9c states (mocks only if your rules allow) → 9d graphics, motion, real data; `rules_check.py` + `flutter analyze` after every screen (file-size limits, no hardcoded colours/text/assets, no SDK calls in UI) | Flutter code |
+| **10 · Audit** | Project-rules check, `flutter analyze`, unit/widget/golden/integration tests, emulator vs Figma diff, perf, a11y | Pass/fix report + final `README.md`: chosen state management and folder structure, store-ready main features and the Figma link, shared and verified for everyone on your access list |
 
 ## Figma file structure
 
@@ -74,6 +77,8 @@ Every project gets the same Figma file layout ([details](skills/remaster/referen
 12 · Store assets 13 · Handoff      14 · Validation   15 · Design QA
 — Archive
 ```
+
+**Games:** Game mode swaps in a game teardown, a glossy 3D game UI kit and a Unity build (Phases 8–10 follow [unity-build.md](skills/remaster/references/unity-build.md)).
 
 Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a `Draft → In review → Approved` badge. Pages are created phase by phase, filled with real designs, checked by screenshot and tracked as COMPLETE / IN PROGRESS / BLOCKED / NOT STARTED — an empty page never counts as progress.
 
@@ -92,7 +97,9 @@ Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a 
 | `/remaster-status` | Where your project stands and the next command |
 | `/remaster-help` | Quick reference |
 
-Or just ask: *"Remaster the app at https://play.google.com/store/apps/details?id=… for Android."*
+Or just ask: *"Remaster the app at https://play.google.com/store/apps/details?id=… for Android."* or *"I want to build an app that helps patients book doctors."*
+
+Every command starts by reading the whole chat and the project's `status.md` and `decisions.md`, then tells you in a few lines what's approved and what it will do next — so nothing you said earlier gets lost.
 
 ## Install
 
@@ -133,7 +140,10 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 | [ponytail](https://github.com/DietrichGebert/ponytail) | 9–10 | Recommended |
 | [claude-skills](https://github.com/alirezarezvani/claude-skills): `competitive-teardown`, `ux-researcher-designer`, `ui-design-system`, `apple-hig-expert`, `code-reviewer` | 1–5, 10 | Optional |
 | Anthropic `design` plugin: `design-critique`, `accessibility-review` | 5 | Optional |
-| A binary-analysis skill (e.g. `reverse-engineer-anything`), [Craft Anything](https://github.com/storytold/craft-anything) (analysis only) or jadx/apktool | 1–2, only with your APK | Optional |
+| A binary-analysis skill (e.g. `reverse-engineer-anything`), [Craft Anything](https://github.com/storytold/craft-anything) (analysis only) or jadx/apktool | 1–2, only with your APK or Idea mode | Optional |
+| `adb` + an Android phone with USB debugging | 1–2, Idea mode | Optional |
+| Python 3 (design dice, rules checker) | 3–4, 9–10 | Recommended — without it the draws are written by hand and marked `[no dice]` |
+| [Unity](https://unity.com) (LTS, URP) | 8–10, Game mode | **Required for Unity games** |
 
 ## Rules it never breaks
 
@@ -142,11 +152,12 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 3. **No design before Gate 1, no code before Gate 2.**
 4. **Never downloads apps from the internet or bypasses DRM.** You supply your own APK/IPA, or in Idea mode you install 2–3 competitors on your own phone and Remaster pulls and studies them — features only, never their design.
 5. **Modern, premium, accessible** — enforced checklists, measured contrast, reduced-motion fallbacks.
-6. **Respects your project** — existing architecture, state management and logic are preserved.
+6. **Your project's rules win** — your rules files and existing architecture, state management and logic override Remaster's defaults; every screen is checked against them.
+7. **Nothing you said gets lost** — every decision goes into `decisions.md`, and every command reads the chat and that file first.
 
 ## Token-friendly by design
 
-`SKILL.md` holds only the workflow and routing; detailed guides live in `skills/remaster/references/` and load per phase. Progress is kept in a ≤ 20-line `status.md`, so you can `/clear` after each gate and continue with *"Use remaster. Read `redesign/<app>/status.md` and continue."*
+`SKILL.md` holds only the workflow and routing; detailed guides live in `skills/remaster/references/` and load per phase. Progress is kept in a ≤ 20-line `status.md` (with the full history of decisions in `decisions.md`), so you can `/clear` after each gate and continue with *"Use remaster. Read `redesign/<app>/status.md` and continue."*
 
 ## FAQ
 
@@ -168,11 +179,14 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 
 **Existing Flutter project?** Remaster audits it first and keeps its architecture, state management and business logic.
 
+**My team has coding rules. Will it follow them?** Yes. Give it your `rules.md` (or `CLAUDE.md`, `AGENTS.md`, `.cursorrules`…) at Step 0, or paste them. They override Remaster's defaults, it plans the file split before writing, and after every screen `rules_check.py` + `flutter analyze` check file sizes, hardcoded colours, text and asset paths, SDK calls in UI and more — a screen with a violation isn't done.
+
 ## Repository layout
 
 ```
 .claude-plugin/        plugin + marketplace manifests
 skills/remaster/       the orchestrator skill + references/ (phase guides)
+                       + scripts/ (design_dice.py, rules_check.py)
 skills/remaster-*/     command skills (research, engagement, sample, motion, store-assets, build, audit, status, help)
 assets/                logo, hero and workflow artwork
 evals/                 test prompts with expected behaviour
