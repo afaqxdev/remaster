@@ -16,13 +16,14 @@ Don't ask what `app-dossier.md`, `design-direction.md` or the UI Kit already ans
 - **Count:** decide from platform limits (Play 2–8 per device type, App Store up to 10), how many genuinely strong messages the app has, its complexity and the audience. Fewer strong frames beat padded ones.
 - **Opening frame:** the app's primary value, shown on the screen that proves it (never login or a generic onboarding screen) — most visitors never swipe past the first two or three.
 - **Cover the whole app:** together the screenshots tour the app's main features — frame 1 the primary feature, then the next most important features in order, so a visitor who swipes through sees everything that matters. Before designing, write a **coverage table**: frame · feature · screen shown · headline. Every main feature from the dossier appears in a frame, or has a written reason it doesn't (e.g. a settings-only feature).
-- **Real screens, not fragments:** every screenshot shows at least one complete, real designed screen of the app (in a device frame or full-bleed). Never a single isolated component, an empty layout, or the same screen repeated with new text. Extra component call-outs may sit beside the screen to highlight a detail — never replace it.
+- **Real content, not a full phone each time:** everything shown comes from a real designed screen of the app, but a picture may show only the part that proves its message, large (`store-recipes.md`). Together the set still shows every main feature. Never an invented component, an empty layout, or the same screen repeated with new text.
 - **Sequence:** order the remaining frames by the strongest product-specific messages and the real user journey (from `app-dossier.md`: core jobs, differentiators, fixed pain points). Don't force fixed categories (value, core action, differentiator, reward, social, trust) into every set.
-- Research competitor listings and category conventions when it would change the narrative — to stand apart, never to copy.
+- **Always study competitors first:** open the store pages of 8–10 top apps of the same kind (and any references the user sends). Write down for each: what picture 1 shows, what catches the eye, what is weak — and what they *all* do the same, because that is what this set must not do. To stand apart, never to copy.
 
 ## 3. Visual direction — derived, not picked from a menu
+**Read `store-recipes.md` now.** Write one idea line per picture (*thing does action, so you see benefit*) and choose its recipe before drawing. Directions must differ in idea, in the main object of picture 1 and in the background, not only in colour or phone angle.
 Explore what fits this app's product, audience and brand. Device-focused, lifestyle/contextual, editorial typography, photographic, illustrative, feature-grid, panoramic, data-led and other approaches are possibilities, not an exhaustive list; mixing within a set is fine if the palette, type system and motif stay consistent.
-When a style decision is needed, present **one to three genuinely suitable directions** (frames 1–2 in each), each with one line on why it fits this app and its trade-offs (e.g., lifestyle needs licensed photography; feature grids can feel salesy). Never offer the same set of styles by default.
+When a style decision is needed, present **one to three genuinely suitable directions** (pictures 1–2 **and a feature graphic** in each), each with one line on why it fits this app and its trade-offs (e.g., lifestyle needs licensed photography; feature grids can feel salesy). Never offer the same set of styles by default.
 Constraints that always apply:
 - Show the real redesigned UI and honest content; keep the UI readable even in lifestyle compositions.
 - Photos/renders only if licensed or original (record source); AI-generated people never presented as real customers; no other brands' hardware renders without rights.
@@ -31,7 +32,7 @@ Constraints that always apply:
 ## 4. Copy
 | Element | Length | Rule |
 |---|---|---|
-| Headline | short — typically 3–7 words | benefit-first, enhances the visual instead of describing it |
+| Headline | 2–5 words | benefit-first, enhances the visual instead of describing it |
 | Subhead (optional) | typically one sentence of ~8–12 words | supports, never repeats, the headline |
 | Grid labels | 1–3 words | nouns or short verb phrases |
 | Closing line (optional, last frame) | 1–3 words | benefit CTA ("Start your streak") — avoid store-action CTAs like "Download now"/"Install" and "free" claims |
@@ -47,17 +48,18 @@ Constraints that always apply:
 | Google Play | **Feature graphic** (required) | **1024 × 500** | JPEG / 24-bit PNG, no alpha |
 | App Store | iPhone 6.9" (main set) | 1320 × 2868 (1290 × 2796 also accepted) | up to 10; flat PNG/JPEG, no transparency; smaller iPhones scale from it |
 | App Store | iPad 13" (if the app runs on iPad) | 2064 × 2752 (2048 × 2732 also accepted) | required when iPad is supported |
-- Keep text and key UI inside the centre ~80% of each frame.
+- Phone pictures: words and key UI at least 56 px from every edge (objects may run off it). The centre ~80% rule is only for the feature graphic.
 - Portrait first; add landscape only when the content is wide (games, maps, video) — keep one orientation per set where possible.
 - Build every size as its own frame; never stretch an export to another ratio.
 
 ## 6. Feature graphic (1024 × 500)
-**The most attractive asset of the set — more striking than any screenshot.** Brand-led, not a screenshot collage: the **app icon** (the final icon from `09 · App icon`, at a clearly visible size) + the app name + a 2–5-word tagline + one bold hero visual (a key screen, the signature moment or an illustration from the kit), with the brand's strongest colour and composition. Design 2–3 versions and pick the strongest with the user. Text and logo inside the centre ~80%; keep the exact centre clear when a promo video is attached (play button). Readable at 50% size; same palette and motif as the icon and screenshots.
+**The most attractive asset of the set — more striking than any screenshot.** One full-width scene that shows what the app does without reading, built as in `store-recipes.md` → Banner. App name and 2–5 words sit in the scene's free space; the app icon is optional and small, never the main picture. Each direction brings its own version; the user's pick decides. Text and logo inside the centre ~80%; keep the exact centre clear when a promo video is attached (play button). Readable at 50% size; same palette and motif as the icon and screenshots.
 
 ## 7. Workflow
-Brief → narrative → 1–3 directions (frames 1–2) → user choice → full set → self-review → user review → export all sizes and locales.
-- Figma page **`12 · Store assets`**: frames named `play/phone/01-value`, `appstore/iphone69/01-value`, `play/feature-graphic`; captions as kit text styles; backgrounds/motif as components.
-- Self-review each frame: coverage table complete (every main feature shown, real screens in every frame), feature graphic includes the app icon and outshines the screenshots, thumbnail test (~200 px wide), contrast, copy lengths, policy list, story order, consistency with icon and splash, safe area.
+Brief → narrative → 1–3 directions (pictures 1–2 + feature graphic) → self-review → user choice → full set → self-review → user review → export all sizes and locales.
+- Figma page **`Store assets`** with the file's next number (`12 · Store assets` in the full structure): frames named `play/phone/01-value`, `appstore/iphone69/01-value`, `play/feature-graphic`, with the direction in front while there are several (`A/play/phone/01-value`); captions in the kit's font family and weights, size set per picture; backgrounds/motif as components.
+- Self-review each frame, **before the directions are shown and again for the full set**: coverage table complete (every main feature shown, real content in every frame), all three checks at the end of `store-recipes.md` passed (idea lines, shelf test beside competitors, separate reviewer with 4 or more on every point), feature graphic outshines the screenshots, thumbnail test (~200 px wide), contrast, copy lengths, policy list, story order, consistency with icon and splash, safe area.
 
 ## 8. Export & hand-off
+Directions go to `store-assets/ideas/` with one `overview.png`. **App not built yet?** List every promise in the pictures that must work before they are uploaded.
 Export at exact pixel sizes, flattened (**no alpha**), PNG or JPEG, to `redesign/<app-slug>/store-assets/{play,appstore}/<locale>/`. Write `store-assets.md` (chosen style, frame order, captions per locale, asset sources/licenses, specs used, items to re-check in the console) and suggest A/B tests (Play store listing experiments, App Store product page optimization).

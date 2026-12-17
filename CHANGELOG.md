@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.19.0
+- **Store pictures start from an idea, not from a phone with a caption.** New `references/store-recipes.md`: a one-line idea test for every picture, nine recipes (poster first, pop-out card, bridge between two pictures, problem to result without a phone, object in front, focus stack, guide figure, window, close-up crop), how to get a real-world object that looks real and not pasted, and rules for words and for the whole set.
+- **Competitors are always studied first:** 8–10 listings, including what they all do the same, because that is what the new set must not do.
+- **The feature graphic is one full-width scene** that shows what the app does. Icon + name + banner is no longer accepted; the icon is optional and small.
+- **Three checks before the user sees anything:** idea lines, a shelf test beside competitors, and a separate reviewer who sees only the pictures. Anything under 4 out of 5 is redone.
+- Headlines are 2–5 words, each direction comes with its own feature graphic, and promises of an app that is not built yet are listed to be tested before upload.
+
 ## 1.18.0
 - **Games and apps now have separate design guides.** Games used to be designed with the app guides, which ask for quiet screens, few colours and vector icons and call gloss dated, so game samples looked like calm utilities. `references/game-design.md` replaces those guides for games: the play and the player's fantasy first, the genre's top games as the quality bar, pieces that stand out even in greyscale, a real scene behind the board, rendered boosters and rewards, big win moments, a playable first minute, and four real screens per direction.
 - **Apps start from the user's job, not a style** (`domain-immersion.md` §3): what the person wants done, what leads the home screen, how the main task flows, then the look. Metaphors are optional and never rename common actions. Plain is treated as a failure too: every main screen needs one strong visual moment. At least four screens per direction.

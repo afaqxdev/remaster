@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.18.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.19.0-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -117,7 +117,7 @@ Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a 
 | `/remaster-motion` | Key moments as Figma Motion timelines → `motion-system.md` |
 | `/remaster-build` | Flutter build 9a → 9d, or the Unity build U9a → U9e in Game mode (only after Gate 2) |
 | `/remaster-audit` | Scripted visual + technical audit |
-| `/remaster-store-assets` | Google Play & App Store screenshots + feature graphic: a story and style derived from the app, exact store sizes |
+| `/remaster-store-assets` | Google Play & App Store screenshots + feature graphic: studies 8–10 competitors first, gives every picture its own idea (not just a phone with a caption), a separate reviewer checks them, exact store sizes |
 | `/remaster-status` | Where your project stands and the next command |
 | `/remaster-help` | Quick reference |
 
