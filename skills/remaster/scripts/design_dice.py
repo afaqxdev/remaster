@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Design dice: draw a truly random, non-repeating starting direction for each sample.
+"""Design dice: draw the small design details nobody has a better reason to choose.
 
 LLMs collapse to the same "random" choices, so every user would get the same three samples.
 This draws one option per design axis from real randomness (os.urandom), makes the three
 samples differ on every axis, and avoids what this machine has already shown.
+Layout, navigation, world, imagery and first-run screens are never drawn: they come from
+the user's job (apps) or the play and the fantasy (games). Every draw is a suggestion.
 
   python3 design_dice.py <app-slug>                 # draw 3 directions
   python3 design_dice.py <app-slug> --count 1       # one new sample ("design another")
@@ -22,60 +24,27 @@ from pathlib import Path
 HISTORY = Path.home() / ".remaster" / "dice-history.jsonl"
 
 AXES = {
-    "layout": ["editorial columns with big type", "full-bleed immersive media", "single-focus one task per screen",
-               "card stack you swipe through", "timeline / feed of moments", "map or canvas first",
-               "horizontal shelves", "dense list or table, data first", "bottom-sheet driven over a live surface",
-               "document / paper pages", "split header + scrolling detail", "conversation-led (chat-like steps)"],
-    "navigation": ["floating pill bar", "docked bar with a raised centre action", "hub of cards, no tab bar",
-                   "top segmented tabs", "single stack from a home hub", "labelled chip bar",
-                   "contextual bottom sheet menu", "vertical step path", "edge rail (tablet) + compact bar (phone)",
-                   "metaphor-led control from the domain"],
     "shape": ["sharp 0-4 corners", "soft 12-16 corners", "pill-heavy controls", "cut / chamfered corners",
               "ticket notches and perforations", "hairline outlines, no fills", "layered paper with offsets",
               "mixed: sharp containers, round controls"],
-    "surface": ["flat colour blocks", "surface steps + hairlines", "soft neutral shadows", "tactile material texture",
-                "deep tonal dark", "bold colour fields per section", "light paper with ink lines"],
     "type genre": ["humanist sans", "geometric sans", "neo-grotesk", "serif display + sans body", "slab serif accents",
                    "monospace accents for figures", "rounded sans", "condensed display + plain body",
                    "high-contrast didone headlines"],
-    "colour strategy": ["tinted neutrals + one vivid accent", "duotone", "analogous warm family", "analogous cool family",
-                        "complementary pair", "black/white + one signal colour", "muted earth palette",
-                        "pastel fields + deep ink", "monochrome in one hue"],
-    "density": ["airy", "balanced", "compact"],
-    "imagery": ["photography from the domain", "flat illustration", "line illustration", "rendered 3D objects (no blobs)",
-                "data visualisation as the hero", "typography only", "pattern / texture from domain material",
-                "paper cut-out collage", "isometric scenes"],
     "icon package": ["Phosphor regular", "Phosphor duotone", "Lucide", "Iconsax linear", "Iconsax bulk",
                      "Hugeicons stroke", "Material Symbols rounded", "Material Symbols sharp", "Tabler"],
     "motion": ["crisp and quick", "calm, slow ease", "physical springs (for content, not chrome)",
                "choreographed stagger", "minimal, almost instant", "morphing shapes between states"],
-    "onboarding": ["interactive demo of the main task", "story pages with parallax", "one screen: value + start",
-                   "short personalisation quiz", "the domain metaphor comes alive", "the user's first result built live"],
 }
 
 GAME_AXES = {
-    "world": ["candy workshop", "deep-sea station", "sky islands", "desert bazaar", "arctic outpost",
-              "volcanic forge", "enchanted garden", "neon-free retro arcade", "toy box", "ancient temple",
-              "space junkyard", "cosy kitchen"],
-    "material": ["glossy jelly candy", "oily liquid chrome", "glazed ceramic", "carved wood with brass",
-                 "frosted ice", "toy plastic", "molten glass", "soft clay", "polished stone with gold inlay",
-                 "enamel and lacquer", "liquid-sheen metallic paint", "translucent gummy"],
     "frame style": ["thick rounded frames with bevel", "ribbon banner titles", "hexagon frames", "cut metal plates",
                     "stitched leather", "paper scroll", "carved stone tablets", "bubble frames"],
     "button shape": ["capsule with ledge", "rounded square tile", "hexagon", "shield", "wide pill",
                      "chunky rounded rectangle with tilt", "circle cluster"],
     "type genre": ["chunky rounded display", "bold slab display", "brush display", "condensed sporty",
                    "fantasy serif", "blocky geometric", "bubbly hand-lettered (licensed)"],
-    "palette": ["warm candy brights", "cool ocean jewel tones", "earthy with gold accents", "sunset gradient family",
-                "high-contrast complementary pair", "pastel with deep outlines", "mono hue with one reward colour",
-                "rich jewel tones on dark"],
     "light": ["top-left key light", "top-right key light", "overhead soft light", "warm rim light from below"],
-    "hud layout": ["resources top bar + actions bottom", "corner clusters", "minimal edge HUD",
-                   "side rails", "bottom dock with big centre action"],
-    "icon style": ["rendered 3D objects", "flat with thick outline", "painted", "embossed in the material"],
     "motion": ["bouncy juicy", "snappy arcade", "floaty magical", "heavy mechanical", "elastic gummy"],
-    "onboarding": ["play first, explain later", "guided hand-pointer tutorial", "story intro then play",
-                   "playable mini level"],
 }
 
 
@@ -142,7 +111,7 @@ def selftest():
     assert all(hue_gap(a["hue"], b["hue"]) >= 60 for a in picks for b in picks if a is not b)
     history = [dict(p) for p in picks]
     again = draw(3, history, random.Random(8))
-    for axis in AXES:  # every axis has more than 6 options except density
+    for axis in AXES:
         if len(AXES[axis]) >= 6:
             assert not {p[axis] for p in again} & {p[axis] for p in picks}, axis
     game = draw(3, [], random.Random(9), GAME_AXES)
@@ -172,7 +141,7 @@ def main():
     print(f"Design dice for {a.app} — seed {seed}\n")
     print("| Axis | " + " | ".join(f"Sample {i + 1}" for i in range(a.count)) + " |")
     print("|---|" + "---|" * a.count)
-    for axis in list(axes) + ["hue"]:
+    for axis in list(axes) + ([] if a.game else ["hue"]):  # a game's colours come from its pieces
         cells = [f"{p[axis]}°" if axis == "hue" else p[axis] for p in picks]
         print(f"| {axis} | " + " | ".join(cells) + " |")
     if a.record:

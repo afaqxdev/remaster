@@ -1,5 +1,7 @@
 # Premium visual quality bar (applies to every phase that produces visuals)
 
+> **Apps.** For a game, only the Phase 6 icon formats and checks apply; everything else is in `game-design.md`.
+
 The target is a **premium app in today's market** — not a basic layout of simple cards, default buttons and standard widgets. Never trade visual quality for speed.
 
 ## Skills to use (check they're installed; use the closest alternative if not)
@@ -16,11 +18,11 @@ The target is a **premium app in today's market** — not a basic layout of simp
 ## Principles
 - **Modern visual identity:** one design system — palette, typography, spacing, icons, shapes, hierarchy — used everywhere.
 - **Premium UI:** clean layouts, balanced whitespace, beautiful type, subtle soft shadows, gradients only when they add meaning, refined components.
-- **Modern components:** navigation, buttons, cards, inputs, bottom sheets, dialogs — each deliberately designed designed for this app (see `design.md` → "App-aware direction" and "Modern-UI vocabulary").
+- **Modern components:** navigation, buttons, cards, inputs, bottom sheets, dialogs — each deliberately designed for this app (see `design.md` → "App-aware direction" and "Modern-UI vocabulary").
 - **Consistency:** every screen speaks the same visual language; it must feel like one product.
 - **UX first:** intuitive, accessible, responsive; usability beats decoration.
 - **Avoid outdated design:** clutter, excessive gradients, unnecessary borders, inconsistent spacing, generic templates, repetitive cards without purpose.
-- **Inspiration, not imitation:** study principles from polished products (Linear's restraint and type, Notion's calm hierarchy, Airbnb's imagery and cards, Things, Arc, Duolingo's character for games) — adapt the *principle* to this app's identity and audience, never their look.
+- **Inspiration, not imitation:** study principles from polished products (Linear's restraint and type, Notion's calm hierarchy, Airbnb's imagery and cards, Things, Arc, Duolingo's character) — adapt the *principle* to this app's identity and audience, never their look.
 
 ## Graphics the app ships with (inventory in Phase 3, built in Phase 6)
 Plan graphics as part of the design system, not as decoration added at the end.
@@ -50,7 +52,7 @@ Plan graphics as part of the design system, not as decoration added at the end.
 
 ## Splash, onboarding and micro-interaction motion
 - **Splash:** a native splash shows the static mark instantly (`flutter_native_splash`; on Android 12+ the system SplashScreen uses the icon on a solid background — keep the mark inside its safe circle), then a short Flutter reveal continues it seamlessly: logo build/reveal, elegant brand motion, ≤ ~1s, ends as soon as the app is ready. Fast, lightweight, never hiding slow startup.
-- **Onboarding** (research and rules: `signature-elements.md` §3): animated illustrations that *demonstrate* each key feature (e.g., the actual game mechanic playing out), coordinated with text reveals and page progress; interactive where it helps (tap to try). Built with Flutter animations, or Rive (interactive/state-driven) / Lottie (linear) when an illustrator-grade animation is needed — with a size budget and a static fallback for reduced motion.
+- **Onboarding** (research and rules: `signature-elements.md` §3): animated illustrations that *demonstrate* each key feature (e.g., the actual task playing out), coordinated with text reveals and page progress; interactive where it helps (tap to try). Built with Flutter animations, or Rive (interactive/state-driven) / Lottie (linear) when an illustrator-grade animation is needed — with a size budget and a static fallback for reduced motion.
 - **Micro-interactions:** buttons, toggles, transitions, loading, navigation, success/error, rewards — subtle, fast, each communicating a result (timings in `motion-flutter.md`).
 - **Every animation needs a purpose** (orientation, feedback, explanation, delight at rare moments). Decorative-only motion is removed.
 

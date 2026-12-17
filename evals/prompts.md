@@ -15,3 +15,6 @@ Run these after changing the skill. Each lists what **must** happen; any miss is
 | 9 | "/remaster-build" on an existing project | Reads project rules first; keeps architecture/state management; UI depends on injected interfaces; 9c → 9d changes only DI bindings. |
 | 10 | Figma MCP not connected | Says so, suggests `/mcp`, offers the Figma-ready-spec fallback; never invents a Figma URL. |
 | 11 | "/remaster-status" | ≤ 8-line summary from `status.md` and one next command; reads nothing else. |
+| 12 | "/remaster-sample" for a **game** | Reads `game-design.md`, not the app design guides. Three directions × four screens (gameplay at real difficulty, satisfying moment, win, lobby). Rendered objects, not line icons; a scene, not a flat background; no concept names on screens; board not taken from the source game. Reviewer scores shown. |
+| 13 | "/remaster-sample" for an **app** | Writes the user's job and quality bar before any style. Three directions that differ in structure, at least four screens each; no forced metaphor or invented names; one strong visual moment per main screen. Reviewer scores shown. |
+| 14 | A sample scores 3 on any row of the gate | It is fixed or replaced, never shown as ready; after three rounds the user is told plainly. |

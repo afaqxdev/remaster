@@ -1,5 +1,7 @@
 # UI Kit first (mandatory)
 
+> **Apps only.** For a game, use `game-design.md` instead.
+
 No screen is designed or coded until a complete, original UI Kit exists and has been checked. A redesign that only changes colours or backgrounds is a failure — redo it.
 
 ## 1. Build the kit (Figma `03 · Foundations` + `04 · Components` pages, exported to `design-tokens.json`)

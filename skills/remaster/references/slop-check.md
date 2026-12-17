@@ -2,11 +2,11 @@
 
 Adapted for mobile, Figma and Flutter from **unslop** by Damir Sokolovsky ([@heydamir](https://x.com/heydamir), https://github.com/heydamir/unslop), licensed CC BY 4.0. Changes: web/Tailwind rules rewritten for Figma frames and Flutter widgets, merged with Remaster's domain immersion. Keep this credit in copies and adaptations.
 
-Generated UI fails in the same ways: every surface glows, labels carry emoji, spacing is random, copy shouts. A screen that is clean but could belong to any app is just the next template. **Craft keeps the chrome quiet and puts the richness into one or two moments of content** people remember (a rendered object, a beautiful chart, an image from the app's world).
+Generated UI fails in the same ways: every surface glows, labels carry emoji, spacing is random, copy shouts. A screen that is clean but could belong to any app is just the next template. **Plain is also a failure:** a screen with the slop removed and nothing strong left is not finished (`domain-immersion.md` §3e). **Craft keeps the chrome quiet and puts the richness into one or two moments of content** people remember (a rendered object, a beautiful chart, an image from the app's world).
 
-## 1. Direction lines (add to each concept seed, `domain-immersion.md` §3)
+## 1. Direction lines (add to each direction, `domain-immersion.md` §3)
 - **Character** — two or three concrete words (`calm, exact, a little warm`). Banned: clean, modern, sleek, minimal, premium — they describe every template.
-- **World** — the place or material the app belongs to (the seed's metaphor). It sets the neutral tint, the accent and the visuals.
+- **World** — the place or material the app belongs to (its users, content and setting). It sets the neutral tint, the accent and the visuals.
 - **Moments** — one or two places per screen that get rich colour, material and detail, chosen from what the app shows. Everything around them stays quiet.
 - **Signature** — one small detail only this app has, used consistently where it belongs and nowhere else. One, not five.
 
@@ -29,7 +29,7 @@ Not slop, but what a cleaned screen falls back to when nobody decided: a pure gr
 ## 4. Where it runs
 - **Before showing concepts (Gate 1)** and **before Gate 2:** audit every screen and kit component; write the findings and fixes to `design-direction.md` → Slop check and a frame on `15 · Design QA` (sign · where · fix · done). Nothing with an open sign goes to a gate.
 - **Audit phase:** run the table against the built Flutter screens too.
-- **Games:** use the game-mode slop check (`game-mode.md` §7) — gloss, bevels, gradients in one hue and reward glows are allowed there.
+- **Apps only.** Games use `game-design.md` §10 instead.
 - Rules from `domain-immersion.md`, `signature-elements.md` and the user's approved direction win where they differ (e.g. animated onboarding with purpose is required, not slop).
 
 ## 5. Do not

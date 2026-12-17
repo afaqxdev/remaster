@@ -10,7 +10,7 @@
 *Researched. Designed in Figma. Approved by you. Then built and audited.*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0E7C74?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.17.0-0E7C74?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.18.0-0E7C74?style=flat-square)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-0D2422?style=flat-square)](#install)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-compatible-0D2422?style=flat-square)](AGENTS.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-2F8F4E?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
@@ -34,6 +34,15 @@
 
 It takes the *idea* from the original app, never its design.
 
+## New in 1.18
+
+- **Apps and games are designed by separate guides.** App rules such as quiet screens and few colours no longer apply to games.
+- **A separate reviewer checks every sample before you see it.** It scores the screens against the best products in the category, every row needs 4 out of 5, and you see the scores. If nothing passes, you are told plainly and you decide.
+- **Apps start from the user's job, games from the play.** At least four real screens for each of the three directions, and they differ in structure, not only in colour.
+- **Your corrections are remembered.** What you reject becomes a lesson for the next project, stored only on your computer.
+
+See the [changelog](CHANGELOG.md) for everything.
+
 ## Why Remaster
 
 | Without Remaster | With Remaster |
@@ -42,7 +51,7 @@ It takes the *idea* from the original app, never its design.
 | Screens invented from screenshots | Feature list from store data, reviews, competitors and (optionally) your APK — every claim labeled *verified / inferred / assumption* |
 | Code starts before anyone agreed on the look | **Gate 1**: you approve a Figma prototype in the theme mode you chose. **Gate 2**: you say yes before any code. |
 | One template look for every app | An **app-aware** design system derived from each product's purpose, audience and brand — plus a colour-composition check and a design review on every screen |
-| Every user gets the same "AI" samples | **Design dice** — a real random draw per sample across 12 design axes — plus a no-repeat log, a swap test and a **slop check** against AI-looking UI |
+| Samples look generic or don't fit the user | Every sample starts from the **user's job** (apps) or the **play** (games) and a quality bar from the category's best; a **separate reviewer** scores it before you see it; a swap test, slop check and design dice for small details keep it from looking like AI |
 | Code that ignores your team's rules | Your `rules.md` / `CLAUDE.md` / `AGENTS.md` **override Remaster's defaults**, and a rules checker runs after every screen |
 | "Add some animation" | Key moments built as **Figma Motion timelines** whose springs map 1:1 to Flutter |
 | "Looks done" | Scripted audit: analysis, golden tests, emulator screenshots compared with Figma |
@@ -56,7 +65,7 @@ It takes the *idea* from the original app, never its design.
 | **0 · Discovery** | App **or just an idea** (Idea mode: study 2–3 competitors on your phone), platform, optional APK/IPA (with a safe "supply it yourself" guide), project, assets, **budget**, Figma access emails (0 = free providers only; features and design stay the same) | `status.md` |
 | **1–2 · Research** | Store listing, review themes, a 5–10 competitor teardown (Idea mode: 2–3 studied hands-on on your phone), missing features, services & cost (free alternatives on a 0 budget) | `app-dossier.md` + do-not-copy list, also written on the Figma **01 · Research** page |
 | **2b · Engagement** | Reasons users return or leave, core loop, chosen mechanics (progress, rewards, discovery, optional streaks, notifications), ethics checklist, measurement plan — **you approve before any retention UI** | `engagement-retention.md` |
-| **3 · Direction** | Studies the domain and its people (e.g. patients' anxiety, journey, real-world clinic material), writes design principles and one idea seed per sample; samples start from a random **design-dice** draw and never repeat within a project or across projects; then brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
+| **3 · Direction** | Studies the domain and its people (e.g. patients' anxiety, journey, real-world clinic material), writes the user's job, a quality bar and design principles; three directions answer that job differently and pass a separate **sample gate** before you see them (games follow their own guide, below); then brand colour, palette check, type, shapes, icon & illustration style | `design-direction.md` |
 | **4 · Prototype** | 3 app-specific theme concepts, each its own design (theme, components, layout, navigation), checked for AI-looking slop → your pick → the complete UI Kit (every component and state) → a small representative screen set in the theme you chose: light, dark or both | Figma file |
 | **⛔ Gate 1** | You approve style, colours, type, layout, navigation, motion | — |
 | **5 · Full design** | Every screen and state (loading, empty, error, offline…), responsive, accessible | `design-system.md`, `screen-specifications.md`, `ux-flows.md`, `design-tokens.json` |
@@ -69,12 +78,12 @@ It takes the *idea* from the original app, never its design.
 
 ## Game mode — Unity
 
-A game is a different project from an app, so Remaster gives it its own track ([game-mode.md](skills/remaster/references/game-mode.md), [unity-build.md](skills/remaster/references/unity-build.md)). Step 0 asks whether it's a game and which engine: **Unity** (recommended for 3D and rich effects) or Flutter + Flame for simple 2D games.
+A game is a different project from an app, so Remaster gives it its own track ([game-mode.md](skills/remaster/references/game-mode.md), [game-design.md](skills/remaster/references/game-design.md), [unity-build.md](skills/remaster/references/unity-build.md)). Step 0 asks whether it's a game and which engine: **Unity** (recommended for 3D and rich effects) or Flutter + Flame for simple 2D games.
 
 | Phase | In Game mode |
 |---|---|
 | **Research** | Core loop, meta loop, economy, first-time experience, HUD, session length and monetization of the game and 2–3 genre competitors (Idea mode works for games too) |
-| **Direction** | Game design dice (`design_dice.py --game`): world, material, frame style, button shape, type, palette, light, HUD layout, icon style, motion, onboarding — so every game looks different |
+| **Direction** | Starts from the play and the player's fantasy, with the genre's top games as the quality bar. Three directions, four real screens each: gameplay at real difficulty, the satisfying moment, the win, the lobby. A separate reviewer scores them before you see them |
 | **Look** | Glossy, "oily" 3D game UI: layered buttons (gloss highlight, one-hue gradient, bevel, outline, ledge, tinted shadow), one light direction, one material per sample (jelly candy, liquid chrome, glazed ceramic, frosted ice…), rendered 3D coins, gems, chests and icons |
 | **Game UI kit** | Buttons, frames and ribbons, HUD (currency, health, score, timer), rewards (stars, chests, coin fly-to-counter), and every screen: loading, lobby, level map, pause, win/lose, shop, daily reward, inventory, settings, tutorial |
 | **Juice** | Squash-and-overshoot presses, bouncy popups, reward bursts and counters, gloss sweeps — with a reduced-effects setting |
@@ -104,7 +113,7 @@ Frames are named `<feature>/<screen>/<state>/<theme>` and every board carries a 
 | `/remaster` | The whole workflow, with both approval gates |
 | `/remaster-research` | Discovery + research → `app-dossier.md` |
 | `/remaster-engagement` | Why users return or leave → core loop → the smallest set of ethical retention mechanics + measurement plan → `engagement-retention.md` |
-| `/remaster-sample` | 3 theme concepts → UI Kit → representative Figma screens (asks: light, dark or both) → Gate 1 |
+| `/remaster-sample` | 3 theme concepts for an app or a game → sample gate by a separate reviewer → your pick → UI Kit → representative Figma screens (asks: light, dark or both) → Gate 1 |
 | `/remaster-motion` | Key moments as Figma Motion timelines → `motion-system.md` |
 | `/remaster-build` | Flutter build 9a → 9d, or the Unity build U9a → U9e in Game mode (only after Gate 2) |
 | `/remaster-audit` | Scripted visual + technical audit |
@@ -180,7 +189,7 @@ Remaster routes to existing specialist skills instead of re-implementing them, a
 
 **Does it download the APK from the store?** Not from the internet — APK mirrors are unsafe and App Store IPAs are encrypted. It shows you how to pull an APK from your own phone with `adb`, or works from public store data.
 
-**If 100 people use Remaster, will they get the same designs?** No. Models repeat the same "random" choices, so before any sample Remaster rolls real dice (`skills/remaster/scripts/design_dice.py`): one random option per design axis — layout, navigation, shapes, surfaces, type, colour strategy, hue, density, imagery, icon package, motion, onboarding — about 4.8 billion combinations, times 360 hues. The three samples differ on every axis, your earlier samples are avoided, and each draw is then shaped to the app's domain, so the same app gets different designs for different people.
+**If 100 people use Remaster, will they get the same designs?** No. Each sample is built from that app's own users, content and main task, or that game's own play and fantasy. Small details such as corner shape, type genre and motion come from real dice (`skills/remaster/scripts/design_dice.py`), and samples already shown on your machine are logged so the same look isn't repeated.
 
 **Does it do games?** Yes — Game mode. For a game it researches the core loop, economy and first-time experience of 2–3 genre competitors, designs a glossy, "oily" 3D game UI (layered gloss buttons, bevels, outlines, one light direction, rendered 3D currencies and icons) with a full game UI kit (HUD, popups, rewards, shop, level map, results) and juicy motion, then builds it in **Unity** with its own track: you choose the Unity version, URP, uGUI or UI Toolkit and the architecture; it sets up the folder structure, code standards, a graphics pipeline (Clear Coat or MatCap gloss, reflection probes, TextMeshPro presets, quality levels), five build phases, tests, low-end profiling and batch builds. Simple 2D games can use Flutter + Flame instead.
 

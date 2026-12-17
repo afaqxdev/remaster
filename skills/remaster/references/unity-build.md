@@ -51,7 +51,7 @@ Namespaces match folders; one class per file; third-party code stays outside `_P
 ## 4. Graphics pipeline — the glossy, oily 3D look
 - **3D assets:** modelled in Blender (or generated, then cleaned up), exported as FBX with one consistent scale, pivot and camera angle for icons. Triangle budgets per asset class written in the spec (e.g. currency icon ≤ 2k tris, hero character ≤ 15k).
 - **Materials for the gloss:** URP **Complex Lit with Clear Coat** (the oily, lacquered layer), or a stylised **MatCap** shader for cheaper, controllable gloss on low-end phones; high smoothness, a fresnel rim, and **reflection probes** so the sheen picks up colour. One shared material library per sample material (jelly, chrome, ceramic…), never per-object one-offs.
-- **Lighting:** one key light matching the UI's light direction (`game-mode.md` §3), baked lighting and light probes for static scenes, at most 1 real-time shadow-casting light on mobile.
+- **Lighting:** one key light matching the UI's light direction (`game-design.md` §5), baked lighting and light probes for static scenes, at most 1 real-time shadow-casting light on mobile.
 - **UI art:** built in Figma, exported as @2x PNG pieces (body, gloss, stroke, ledge) or as one 9-slice sprite per state; sprite atlases per screen; ASTC compression.
 - **Rendered icons:** an icon-render scene (fixed camera, lights, transparent background) produces every 3D icon at the same angle and light, so they all match.
 - **Text:** TextMeshPro SDF font assets per display face with presets for outline, underlay (drop shadow) and colour gradient; fallback fonts for every supported language.
@@ -61,7 +61,7 @@ Namespaces match folders; one class per file; third-party code stays outside `_P
 
 ## 5. Implementation phases (Phase 9, one at a time, verify each)
 - **U9a — Setup:** project, URP asset and quality levels, folders and asmdefs, packages from §1, Bootstrap scene with the composition root, Canvas Scaler (reference resolution from Figma, match 0.5), safe-area component, mock services.
-- **U9b — Art and UI kit:** import art and fonts, material library, TMP presets, every kit component from `game-mode.md` §4 as a prefab with all states, a **Kit scene** showing all of them (the Unity version of the Figma kit page).
+- **U9b — Art and UI kit:** import art and fonts, material library, TMP presets, every kit component from `game-design.md` §8 as a prefab with all states, a **Kit scene** showing all of them (the Unity version of the Figma kit page).
 - **U9c — Screens and flow:** each screen as a prefab built only from kit prefabs, the screen state machine, popups with a queue, transitions, the loading screen; navigation checked against the Figma prototype.
 - **U9d — Gameplay hookup with mock data:** HUD bound to gameplay events, economy and progression from ScriptableObjects, rewards and results, the tutorial/FTUE, save and load.
 - **U9e — Juice, audio and real services:** DOTween motion and haptics from `11 · Motion`, VFX, music and SFX with volume settings, reduced-effects setting, then real ads, IAP, analytics and remote config behind the same interfaces.

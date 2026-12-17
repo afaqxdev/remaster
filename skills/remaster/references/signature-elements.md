@@ -1,5 +1,7 @@
 # Navigation, typography and first-launch screens — research first, then design
 
+> **Apps only.** For a game, use `game-design.md` instead.
+
 These three decide how an app feels more than anything else, and they are where generated designs repeat most. For each one: **research first** (web search, real sources, cited), write the findings on a board on Figma `01 · Research`, check how it's built in Flutter, then design it in Figma. Never pick from habit. Record the decision and its reasons on `02 · Direction`.
 
 ## 1. Bottom navigation (and navigation in general)
@@ -22,7 +24,7 @@ These three decide how an app feels more than anything else, and they are where 
 | Tab state kept per section | `StatefulShellRoute.indexedStack` in `go_router` |
 
 ### Design rules
-- The plain bottom bar (4–5 icons with labels in a white strip) is **not** the default. Each of the three samples uses a **different** pattern, chosen from the research and the concept seed, never repeating a pattern + anatomy from `samples-log.md` or `~/.remaster/design-history.md`.
+- The plain bottom bar (4–5 icons with labels in a white strip) is **not** the default. Each sample uses the pattern its structure needs, chosen from the research. Clear navigation beats unusual navigation.
 - **Unique but reliable:** the current place is always obvious; destinations stay in the same place; the main action is reachable with one thumb; targets are at least 48 dp; labels are visible or available to screen readers; the platform back gesture still works; no hidden gestures as the only way to navigate.
 - If a bottom bar is used, design its anatomy for the concept — shape (floating, docked, pill, notched), item count, active indicator (pill, dot, underline, filled icon, colour block), label style — and its motion (indicator slide, icon morph, haptic tick), with reduced-motion fallbacks.
 - **In Figma:** the navigation as a component with every state (each tab active, pressed, badge, disabled, with keyboard open, both themes if chosen), its motion on `11 · Motion`, and a note naming the Flutter approach from the table. **Test it** in the prototype by switching every destination.
@@ -38,7 +40,7 @@ These three decide how an app feels more than anything else, and they are where 
 ### Design rules
 - Every concept has a **Type rationale** on `02 · Direction`, like the colour rationale: for each font (display, body, numbers if separate) — why this font for these users and this domain, what it does for the experience, the candidates rejected and why, the languages it covers, and its licence. A font with no reason is a default: replace it or justify it.
 - Use at most two families (often one is enough); every role in the type scale (display, heading, body, label, caption, button, numbers) has a reason for its size, weight and line height.
-- Test it: a specimen frame with real app text in every chosen theme, at 200% text size, and in every supported language. The three samples use different type pairings, and none repeats a pairing from another project without a domain reason.
+- Test it: a specimen frame with real app text in every chosen theme, at 200% text size, and in every supported language. The three samples use different type pairings.
 - Inter, Roboto, SF and Poppins are on the default watchlist: allowed only when the research shows they're the best fit, and the reason is written down.
 
 ## 3. Splash and onboarding — the landing screens
@@ -63,5 +65,5 @@ These are the first screens a user ever sees. If they don't impress, nothing lat
 ### Design rules
 - **Always designed:** splash and a first-launch screen are part of every sample (shown with the three core screens). Full onboarding is 1–4 screens, each with one message; skip extra screens only when the app explains itself, never skip the first impression.
 - **Animated with a purpose:** every onboarding screen has motion that shows what the app does (the feature acting itself out, the user's data appearing, the metaphor coming alive) — not decoration. Built as Figma Motion timelines on `11 · Motion` (or Smart Animate frames), with the splash → onboarding → home transition designed as one continuous story.
-- **Each sample's landing screens are different** in composition and motion, grown from its concept seed, and never repeat a logged sample.
+- **Each sample's landing screens are different** in composition and motion, grown from its own answer to the user's job.
 - **Usable:** skip is always visible, the user reaches value quickly, permissions are asked in context (not all on the first screen), it works in every chosen theme, at 200% text and with reduced motion (crossfade to the final state), and the splash never hides slow startup.

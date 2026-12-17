@@ -6,8 +6,8 @@
     {
       "name": "remaster",
       "source": "./",
-      "description": "Research any app, design an original modern redesign in Figma (light + dark, every state, app icon, motion timelines), then build and audit it in Flutter after your approval.",
-      "version": "1.17.0",
+      "description": "Research any app or game, design an original modern redesign in Figma (light + dark, every state, app icon, motion timelines), then build and audit it in Flutter (games in Unity) after your approval.",
+      "version": "1.18.0",
       "category": "design",
       "keywords": ["flutter", "figma", "redesign", "motion"]
     }
